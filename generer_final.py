@@ -245,20 +245,31 @@ def decor(j, e, f, marches, coffre):
             j.rect(x - 4, y - 7, 9, 1, OR[3]); j.pt(x - 2, y - 8, OR[4]); j.pt(x + 1, y - 8, OR[3]); j.pt(x + 3, y - 8, OR[4])
 
 
+BUISSON_SOMBRE = gamme("#0B2E12", "#14491C", "#1F6A28", "#3E9A3A")
+
+
 def buisson(j):
-    for dx, dy, r in ((-5, -3, 4), (0, -5, 5), (5, -3, 4), (-2, -1, 4), (3, -1, 4)):
-        j.ellipse(BUISSON + dx, SOLG + dy, r, r * .9, G_HERBE[1])
-    for dx, dy in ((-4, -5), (1, -8), (5, -5), (-1, -3)):
-        j.pt(BUISSON + dx, SOLG + dy, G_HERBE[3]); j.pt(BUISSON + dx + 1, SOLG + dy, G_HERBE[2])
+    """Le buisson, plus sombre que l'herbe pour se détacher du sol (le client le voyait mal) : un liseré vert nuit, des
+    feuilles en deux tons, quelques reflets, deux baies."""
+    boules = ((-5, -3, 4), (0, -5, 5), (5, -3, 4), (-2, -1, 4), (3, -1, 4))
+    for dx, dy, r in boules:                                              # le liseré
+        j.ellipse(BUISSON + dx, SOLG + dy, r + 1, r * .9 + 1, BUISSON_SOMBRE[0])
+    for dx, dy, r in boules:
+        j.ellipse(BUISSON + dx, SOLG + dy, r, r * .9, BUISSON_SOMBRE[2])
+    for dx, dy, r in boules:                                              # l'ombre en bas de chaque touffe
+        j.ellipse(BUISSON + dx + 1, SOLG + dy + 1.4, r * .7, r * .5, BUISSON_SOMBRE[1])
+    for dx, dy in ((-5, -5), (0, -8), (5, -5), (-2, -3), (3, -3)):
+        j.pt(BUISSON + dx, SOLG + dy, BUISSON_SOMBRE[3]); j.pt(BUISSON + dx + 1, SOLG + dy - 1, BUISSON_SOMBRE[3])
     j.pt(BUISSON - 3, SOLG - 2, MAGENTA[2]); j.pt(BUISSON + 4, SOLG - 6, MAGENTA[2])         # baies
 
 
 def levier(j, tire):
-    x = BUISSON + 6
-    j.rect(x - 1, SOLG - 2, 4, 2, G_PIERRE[1]); j.rect(x - 1, SOLG - 2, 4, 1, G_PIERRE[3])
-    bx, by = (x + 4, SOLG - 6) if tire else (x - 2, SOLG - 6)
-    j.trait(x + 1, SOLG - 2, bx, by, G_PIERRE[3])
-    j.ellipse(bx, by - .5, 1.3, 1.3, MAGENTA[2]); j.pt(bx - .5, by - 1, MAGENTA[4])
+    """Le levier caché dans le buisson : un socle de pierre, une tige de métal, un pommeau rouge ; tiré, il bascule."""
+    x = BUISSON + 4
+    j.rect(x - 2, SOLG - 3, 6, 3, G_PIERRE[1]); j.rect(x - 2, SOLG - 3, 6, 1, G_PIERRE[3]); j.rect(x - 3, SOLG - 1, 8, 1, G_SOMBRE)
+    bx, by = (x + 6, SOLG - 8) if tire else (x - 3, SOLG - 9)
+    j.trait(x + 1, SOLG - 3, bx, by, G_SOMBRE); j.trait(x + 1, SOLG - 4, bx, by - 1, G_PIERRE[3])
+    j.ellipse(bx, by - 1, 2, 2, G_SOMBRE); j.ellipse(bx, by - 1, 1.4, 1.4, hexa("#E8304A")); j.pt(bx - .6, by - 1.6, hexa("#FFC2CC"))
 
 
 def heros(pose, f):
@@ -400,9 +411,9 @@ def jeu(e, f):
         for k, (cx, cy, c) in enumerate(((30, 14, MAGENTA[3]), (78, 8, CYAN[3]), (110, 20, OR[3]), (52, 24, VERT[3]))):
             effets.append(lambda j, k=k, cx=cx, cy=cy, c=c: feu(j, cx, cy, (f - k * 2) % 8, c))
     decor(j, e, f, marches, coffre)
-    if not cache:
-        levier(j, tire)
     buisson(j)
+    if not cache:                                                         # trouvé : le levier sort du buisson
+        levier(j, tire)
     for fx in effets:
         fx(j)
     if hx is not None:

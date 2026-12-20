@@ -21,7 +21,7 @@
 
   // Cache des images déjà préchargées (URL -> true si chargée OK).
   var preloaded = {};
-  var currentScreenLang = null; // ce qui est actuellement affiché
+  var wanted = null; // dernière langue demandée : un préchargement périmé est ignoré
 
   function buildPath(langLower) {
     var code = String(langLower || "").toLowerCase();
@@ -57,10 +57,10 @@
      flash : on commence par cacher (opacity 0), permuter le src,
      puis réafficher quand l'image est chargée. Comme on précharge
      en amont, l'image est déjà dans le cache -> instantané. */
-  function setScreen(url, langLower) {
+  function setScreen(url) {
     var img = document.querySelector("[data-promo-screen]");
     if (!img) return;
-    if (currentScreenLang === langLower && img.src.indexOf(url) !== -1) {
+    if (img.src.indexOf(url) !== -1) {
       return; // déjà affiché
     }
 
@@ -78,7 +78,6 @@
         };
         img.src = url;
         img.style.opacity = "1";
-        currentScreenLang = langLower;
       });
     }
 
@@ -88,8 +87,9 @@
   /* API publique : updatePromoScreen(langCodeLower) */
   function updatePromoScreen(langLower) {
     var url = buildPath(langLower) || FALLBACK;
+    wanted = langLower;
     preload(url).then(function (finalUrl) {
-      setScreen(finalUrl, langLower);
+      if (langLower === wanted) setScreen(finalUrl);
     });
   }
 
@@ -99,19 +99,10 @@
     if (lang) updatePromoScreen(lang);
   });
 
-  /* Boot : au chargement, on aligne le screenshot sur la langue
-     courante. On lit via MGTi18n.current() si disable, sinon FR. */
-  function boot() {
-    var lang = (window.MGTi18n && window.MGTi18n.current && window.MGTi18n.current())
-      || "fr";
-    updatePromoScreen(lang);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  /* Pas d'alignement au chargement : i18n.js émet toujours "mgt:langchange"
+     une fois la langue réelle connue. L'ancien boot lisait MGTi18n.current()
+     trop tôt ("en" par défaut) : il téléchargeait le jeu anglais pour tout le
+     monde et pouvait laisser des captures anglaises sur une page française. */
 
   // API exposée (utile pour debug / tests manuels)
   window.MGTpromo = { update: updatePromoScreen };

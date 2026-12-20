@@ -5,7 +5,7 @@
     "htmlLang": "en"
   },
   "seo": {
-    "title": "MyGamingTips — Your best gaming content, sorted and verified.",
+    "title": "MyGamingTips: Your best gaming content, sorted and verified.",
     "description": "MyGamingTips gathers useful gaming videos, guides and links, organized by game and verified by the community. Free, ad-free. Mobile + Windows."
   },
   "nav": {
@@ -45,7 +45,7 @@
     "f3_title": "Favorites & playlists",
     "f3_desc": "Find your content in one tap, sort it, organize it your way, across multiple sessions.",
     "f4_title": "Day and night mode",
-    "f4_desc": "The living arcade at night, the readable retreat by day. The theme follows your style, not the other way around.",
+    "f4_desc": "The living arcade at night, the readable guide by day too. The theme follows your style, not the other way around.",
     "f5_title": "12 languages",
     "f5_desc": "Find content in your language. And if nothing exists yet, English always has you covered.",
     "f6_title": "Instant startup",
@@ -84,7 +84,7 @@
     "b2": "Zero ads, zero interruptions",
     "b3": "All your content synced with mobile",
     "demo_hint": "Click to launch the overlay video",
-    "demo_active": "Overlay video active — no ads",
+    "demo_active": "Overlay video active, no ads",
     "demo_idle": "Video hidden",
     "demo_show": "Show video",
     "demo_hide": "Hide video",
@@ -104,29 +104,29 @@
   "community": {
     "eyebrow": "The community",
     "title": "Proposed for now by an AI, soon by you.",
-    "intro": "Today, content is proposed by an algorithm which is then verified by an LLM to ensure quality. Everything is reviewed by a human before final validation. Today, this super-active algorithm has already proposed over 9,000 items. Tomorrow, the community will take over.",
+    "intro": "Today, content is proposed by an algorithm which is then verified by an LLM to ensure quality. Everything is reviewed by a human before final validation. Today, this super-active algorithm has already proposed over 20,000 items. Tomorrow, the community will take over.",
     "month_badge": "AI contributor",
-    "month_desc": "For now, a <strong>super-active AI</strong> feeds the database — <strong>over 9,000 contents</strong> already validated. But the app is designed to <strong>live by and for its community</strong>: eventually, it's the players who will contribute and keep each game alive.",
+    "month_desc": "For now, a <strong>super-active AI</strong> feeds the database, <strong>over 20,000 contents</strong> already validated. But the app is designed to <strong>live by and for its community</strong>: eventually, it's the players who will contribute and keep each game alive.",
     "contrib_eyebrow": "Contribute yourself",
-    "contrib_desc": "Share your best finds directly from your favorite app via the <strong>Share</strong> function to MyGamingTips. Each month, the <strong>top 3 contributors</strong> receive a <strong>one-month Premium subscription</strong> — ranking resets every month so everyone gets a chance.",
+    "contrib_desc": "Share your best finds directly from your favorite app via the <strong>Share</strong> function to MyGamingTips. Each month, the <strong>top 3 contributors</strong> receive a <strong>one-month Premium subscription</strong>, ranking resets every month so everyone gets a chance.",
     "stat_contents": "Validated contents",
     "stat_community": "Live by its community"
   },
   "personalize": {
     "eyebrow": "Personalization",
-    "title": "The living arcade at night. The readable retreat by day.",
+    "title": "The living arcade at night. The readable guide by day too.",
     "intro": "Toggle the site theme live. That's exactly what the app does: a vibrant night mode where neon makes sense, and a readable day mode in full sunlight.",
     "toggle_dark": "Night",
     "toggle_light": "Day",
     "toggle_label": "Toggle the theme live",
-    "caption": "The living arcade at night, the readable retreat by day. It's your style.",
+    "caption": "The living arcade at night, the readable guide by day too. It's your style.",
     "day_label": "Day",
     "night_label": "Night"
   },
   "plus": {
     "eyebrow": "MyGamingTips Plus",
     "title": "Upgrade to MyGamingTips Plus",
-    "subtitle": "The app is free — <strong class=\"plus-gold\">Plus members</strong> will get access to:",
+    "subtitle": "The app is free, <strong class=\"plus-gold\">Plus members</strong> will get access to:",
     "free_badge": "The app is 100% free",
     "b1_label": "My Playlist",
     "b1_desc": "Organize, sort and find all your content without searching (the only menu reserved for Plus).",
@@ -145,7 +145,7 @@
     "microcopy": "Cancel anytime. No commitment.",
     "cta": "Upgrade to Plus",
     "badge": "Plus",
-    "subscribe_info": "Subscription is handled <strong>via Google Play within the mobile app</strong>. It also <strong>grants access to the Windows app</strong> — the Windows app cannot be used on its own without a subscription."
+    "subscribe_info": "Subscription is handled <strong>via Google Play within the mobile app</strong>. It also <strong>grants access to the Windows app</strong>, the Windows app cannot be used on its own without a subscription."
   },
   "promo": {
     "title_1": "ALL YOUR GUIDES",
@@ -153,7 +153,7 @@
     "subtitle": "Your tips videos and links for all your favorite games and more.",
     "store_play": "AVAILABLE ON Google Play",
     "store_ios": "COMING SOON ON iOS",
-    "alt": "Screenshot of the MyGamingTips app — your gaming guides, sorted and verified."
+    "alt": "Screenshot of the MyGamingTips app, your gaming guides, sorted and verified."
   },
   "download": {
     "eyebrow": "Download",
@@ -164,8 +164,8 @@
     "windows_title": "On Windows",
     "windows_btn": "Download for free",
     "windows_req": "Windows 10 or higher · 150 MB of space",
-    "microcopy": "No ads with a Plus account. No account required — only your Google account is used to sign you in. No excessive data collection.",
-    "smartscreen": "Windows shows \"Unknown publisher\" on first launch? That's normal: the app isn't signed with a paid certificate yet. Click <strong>More info</strong> then <strong>Run anyway</strong> — it's 100% safe."
+    "microcopy": "No ads with a Plus account. No account required, only your Google account is used to sign you in. No excessive data collection.",
+    "smartscreen": "Windows shows \"Unknown publisher\" on first launch? That's normal: the app isn't signed with a paid certificate yet. Click <strong>More info</strong> then <strong>Run anyway</strong>, it's 100% safe."
   },
   "footer": {
     "about": "About",

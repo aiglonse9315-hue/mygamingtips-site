@@ -71,6 +71,11 @@ def main():
                 if os.path.splitext(f)[1].lower() not in EXT_SRC:
                     continue
                 src_rel = os.path.relpath(os.path.join(racine, f), RACINE)
+                # Une WebP plus récente que cet original vient d'ailleurs (captures de
+                # décembre 2026 : integrer_assetV2.py). Ne pas l'écraser avec l'ancienne.
+                webp = os.path.splitext(os.path.join(racine, f))[0] + ".webp"
+                if os.path.exists(webp) and os.path.getmtime(webp) > os.path.getmtime(os.path.join(racine, f)):
+                    continue
                 res = compresse(src_rel)
                 if res is None:
                     print("IGNORÉ (webp plus lourd) : %s" % src_rel)

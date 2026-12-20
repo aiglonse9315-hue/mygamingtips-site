@@ -133,6 +133,13 @@
   color-scheme: dark;
 }
 
+/* Japonais : Noto Sans JP passe avant Noto Sans SC. Avec la pile par défaut,
+   kanji et kana étaient dessinés avec les glyphes de la police chinoise. */
+:root:lang(ja) {
+  --font-sans: "Roboto", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR",
+               system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
 /* ============================================================
    MODE NUIT (primaire — la vedette)
    V3 : toutes les variables nuit vivent sur :root (anti-flash,

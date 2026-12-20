@@ -5,9 +5,27 @@
 # === Dossiers de travail / sources non web ===
 # Sources d'images originales (noms français, versions non utilisées)
 imageapp/
+# Captures sources de décembre 2026 (converties par integrer_assetV2.py)
+assetV2/
+
+# Projets Pixelorama (.pxo) des animations A+ : refaits à l'identique par les generer_*.py, à ouvrir dans Pixelorama
+sources-pixelorama/
+
+# Outils de lecture locaux et transcription privée : jamais publiés
+miniatures/
+graphify-out/
+Conversationini.txt
+# Anciennes variantes à l'essai (A+ retenue le 2026-12-20), gardées sur le disque
+css/variante-b.css
+css/variante-c.css
+js/variantes.js
 
 # Dossier de travail de l'agent ZCode (mockups, sessions brainstorm)
 .superpowers/
+
+# Config locale Claude Code (serveur de prévisualisation) — le dépôt EST le
+# site déployé : tout fichier commité devient public.
+.claude/
 
 # === OS / éditeur ===
 .DS_Store

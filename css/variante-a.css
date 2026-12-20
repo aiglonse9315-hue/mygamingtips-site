@@ -1,0 +1,1043 @@
+/* variante-a.css — « Enseignes néon » : la lumière en traits sur la nuit. Chaque titre est une enseigne en tubes
+   de contour dans son caisson, chaque texte un panonceau suspendu à son image par deux chaînettes.
+   Habillage chargé par index.html?variante=a, par-dessus la V1. */
+@import url("https://fonts.googleapis.com/css2?family=Rubik:wght@600;800&display=swap");
+
+/* L'allumage du héros : une seule fois. Les textes ne font que monter en lumière (le client a fait calmer un titre
+   instable sur la V2) ; le faux contact ne touche que le cadre du caisson, qui ne porte aucun texte. */
+@keyframes va-veille { from { opacity: .3; } }
+@keyframes va-monte  { from { opacity: .3; } }
+@keyframes va-cadre  { 0% { opacity: 0; } 40% { opacity: 1; } 58% { opacity: .55; } 76%, 100% { opacity: 1; } }
+@keyframes va-mat    { from { transform: scaleY(0); } }
+@keyframes va-halo   { from { opacity: 0; } }
+
+@keyframes va-image    { to { translate: calc(-100% * (var(--n) - 1) / var(--n)) 0; } }   /* la bande d'images glisse d'une image à la fois */
+/* Le final de l'essai A+ (generer_final.py) : une boucle de 12 tours (un tour = les 8 images d'un état, 1/12 de la boucle).
+   Écran  (8 rangées) : essai, chute, essai, chute, bloqué ×3, le levier et l'escalier, la montée, le coffre et CLEAR,
+                        feu d'artifice, rideau qui rouvre au début du niveau.
+   Joueur (9 rangées) : joue, rate, joue, rate encore et prend son téléphone, ouvre MyGamingTips, lit l'astuce, a trouvé,
+                        joue ×2, bondit de joie, fête, se rassoit. Une rangée peut revenir : il rejoue, le héros retombe. */
+/* La scène n'existe qu'au pied de la page, et ses deux planches ne sont demandées que là : leurs adresses
+   sont posées par l'animation liée au défilement, pas par la feuille. */
+@keyframes va-entree      { from { opacity: 0; display: none; } to { --joueur: url("../assets/pixel-hd/final-joueur.webp"); --ecran: url("../assets/pixel-hd/final-ecran.webp"); } }
+@keyframes va-cases       { to { background-position-x: 100%; } }
+@keyframes va-ecran-etat { 0% { background-position-y: 0; } 11.7647% { background-position-y: 11.1111%; } 17.6471% { background-position-y: 0; } 23.5294% { background-position-y: 11.1111%; }
+                            29.4118% { background-position-y: 22.2222%; } 41.1765% { background-position-y: 33.3333%; } 47.0588% { background-position-y: 44.4444%; } 52.9412% { background-position-y: 55.5556%; }
+                            58.8235% { background-position-y: 66.6667%; } 64.7059% { background-position-y: 77.7778%; } 70.5882% { background-position-y: 88.8889%; } 94.1176% { background-position-y: 100%; }
+                            100% { background-position-y: 100%; } }
+@keyframes va-joueur-etat { 0% { background-position-y: 0; } 5.8824% { background-position-y: 9.0909%; } 11.7647% { background-position-y: 18.1818%; } 17.6471% { background-position-y: 0; }
+                            23.5294% { background-position-y: 27.2727%; } 29.4118% { background-position-y: 36.3636%; } 35.2941% { background-position-y: 45.4545%; } 41.1765% { background-position-y: 54.5455%; }
+                            52.9412% { background-position-y: 63.6364%; } 58.8235% { background-position-y: 72.7273%; } 64.7059% { background-position-y: 81.8182%; } 70.5882% { background-position-y: 90.9091%; }
+                            94.1176% { background-position-y: 100%; } 100% { background-position-y: 100%; } }
+@keyframes va-traverse { from { translate: var(--x0) 0; } to { translate: var(--x1) 0; } }   /* son trajet, piloté par le défilement */
+
+#variante-a {
+  /* ================= 1. Jetons — thème sombre ================= */
+  --ens: "Rubik", var(--font-sans);
+  --sens: 1;                       /* -1 en arabe : toutes les inclinaisons se mettent en miroir */
+  --fond-ens: #0B0E1C;             /* caisson des enseignes : sombre dans les DEUX thèmes, c'est aussi le remplissage des lettres */
+  --caisson: #0E1120;              /* surfaces de contenu (cartes, panonceaux) : claires en thème clair */
+  --pad: clamp(24px, 2.8vw, 40px);
+
+  /* Néons constants, en triplets nus : tout ce qui est posé sur --fond-ens. */
+  --violet: 138, 43, 226;   --violet-c: 201, 166, 255;   --cyan: 0, 229, 255;
+  --magenta: 255, 45, 149;  --vert: 57, 255, 20;         --or: 255, 201, 60;   --violet-plus: 176, 38, 255;
+  --violet-h: 168, 85, 247;        /* halo des tubes violets : #8A2BE2 éclaire trop peu autour d'un trait fin */
+  /* Mêmes teintes pour cadres et textes posés sur les surfaces de contenu : profondes en thème clair. */
+  --violet-p: var(--violet-c);  --cyan-p: var(--cyan);  --magenta-p: var(--magenta);  --vert-p: var(--vert);  --or-p: var(--or);
+  --violet-n: var(--violet);       /* violet des nappes de lumière */
+  --focus: var(--cyan);
+
+  --text-secondary: #B4BCD6;
+  --accent: #B47CFF;               /* #8A2BE2 en petit texte = 3,3:1 sur la nuit */
+  --accent-rgb: 180, 124, 255;
+  --halo-a: rgba(138, 43, 226, .46);
+  --halo-b: rgba(0, 229, 255, .30);
+  --halo-c: rgba(255, 45, 149, .26);
+
+  --fs-display: clamp(2.25rem, 1.25rem + 3.75vw, 3.75rem);
+  --fs-headline: clamp(1.125rem, 1rem + .45vw, 1.375rem);   /* taille des h3 */
+  --fs-title: 1.125rem;
+  --fs-body: clamp(1rem, .95rem + .2vw, 1.0625rem);
+  --fs-label: .875rem;
+  --fs-small: .875rem;             /* la V1 s'en sert à 12 px sur une vingtaine de libellés */
+  --lh-body: 1.5;
+
+  /* Lueur des enseignes (2 couches) et des surfaces (1 couche) : recettes différentes en clair. */
+  --ens-o1: 0 0 14px 0;      --ens-a1: .6;
+  --ens-o2: 0 0 38px 2px;    --ens-a2: .3;
+  --sur-o: 0 0 14px 0;       --sur-a: .4;     --sur-t: .12;
+  --pan-b: 1px;              --pan-a: .6;
+  --na1: .32;                --na2: .2;
+
+  &:lang(ja) { --ens: "Rubik", "Roboto", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", system-ui, sans-serif; }
+
+  /* ================= 2. Page : fond, rythme, typographie ================= */
+  /* Tout <main> est en [data-reveal] : rien ne doit dépendre du JS pour être visible, et aucune apparition répétée. */
+  & [data-reveal], & [data-reveal].is-revealed { opacity: 1; transform: none; transition: none; }
+
+  & :focus-visible { outline: 2px solid rgb(var(--focus)); outline-offset: 3px; }
+
+  /* Fond : la grille cyan, les scanlines et l'aurora de la V1 disparaissent ; deux halos dérivent lentement
+     (figés par .is-paused comme en V1) et les 8 « particules » deviennent les sprites pixel art ci-dessous. */
+  & .gbg { background: radial-gradient(120% 70% at 50% 0%, #14103A 0%, var(--bg) 70%); }
+  & .gbg__aurora, & .gbg__halo--d { display: none; }
+  &[data-theme="dark"] .gbg::after { content: none; }
+  & .gbg__halo { filter: none; will-change: auto; opacity: .85; }
+  & .gbg__halo--a { animation: gbg-float-a 22s ease-in-out infinite; will-change: transform; }
+  & .gbg__halo--b { animation: gbg-float-b 28s ease-in-out infinite; will-change: transform; }
+  & .gbg__halo--c { animation: none; }
+  & .gbg.is-paused .gbg__halo { animation-play-state: paused; }
+
+  /* Histoire du jeu vidéo en pixel art (demande du client) : la page défile, les scènes traversent l'écran l'une après
+     l'autre — salle d'arcade, créatures, vaisseau, course, hélicoptère, escadrille, robot. Planches PNG peintes par
+     generer_pixelart.py (--l × --ht pixels, --n images). Le trajet suit le défilement ; seules les images d'une scène
+     alternent toutes seules, par translation d'une bande (animation sur le compositeur). Tout passe DERRIÈRE le contenu. */
+  & .gbg { --px: 2px; --sol: calc(6 * var(--px)); }                 /* --px : taille d'un pixel de sprite, toujours entière */
+  @media (min-width: 700px)  { & .gbg { --px: 3px; } }
+  @media (min-width: 1800px) { & .gbg { --px: 4px; } }
+  /* Le sol en damier de la salle d'arcade, au bas de l'écran : bornes, voitures et robot y sont posés et s'y reflètent. */
+  & .gbg__grid {
+    all: unset; position: absolute; display: block; inset: auto 0 0 0; height: var(--sol); pointer-events: none; opacity: .6;
+    background: linear-gradient(rgb(var(--cyan)), rgb(var(--cyan))) 0 0 / 100% 1px no-repeat,
+                repeating-conic-gradient(rgb(var(--violet)) 0 25%, #1B1147 0 50%) 0 0 / var(--sol) var(--sol);
+  }
+  & .gbg__particle {
+    all: unset; position: absolute; display: block; pointer-events: none; overflow: hidden;
+    width: calc(var(--l) * var(--px)); height: calc(var(--ht) * var(--px));
+    opacity: .8; scale: var(--miroir, 1) 1;
+    --hors: calc(var(--l) * var(--px) + 2vw);   /* de quoi sortir entièrement de l'écran */
+  }
+  & .gbg__particle::before {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--n) * 100%);
+    background: var(--img) 0 0 / 100% 100% no-repeat; image-rendering: pixelated;
+  }
+  & .gbg__particle:nth-child(6)  { --img: url("../assets/pixel/salle-1.png");    --l: 124; --ht: 74; --n: 8; --t: 1.1s; inset: auto auto calc(var(--sol) - 12 * var(--px)) 1vw; --x0: 0; --x1: -70vw; --de: 3%; --a: 22%; }
+  & .gbg__particle:nth-child(7)  { --img: url("../assets/pixel/salle-2.png");    --l: 124; --ht: 74; --n: 8; --t: 1.3s; inset: auto 1vw calc(var(--sol) - 12 * var(--px)) auto; --x0: 0; --x1: 70vw;  --de: 5%; --a: 26%; }
+  & .gbg__particle:nth-child(8)  { --img: url("../assets/pixel/creatures.png");  --l: 80;  --ht: 60; --n: 6; --t: .9s;  inset: 20vh auto auto 0; --x0: calc(-1 * var(--hors)); --x1: 102vw; --de: 10%; --a: 34%; }
+  & .gbg__particle:nth-child(9)  { --img: url("../assets/pixel/vaisseau.png");   --l: 62;  --ht: 32; --n: 6; --t: .5s;  inset: 58vh auto auto 0; --x0: calc(-1 * var(--hors)); --x1: 102vw; --de: 24%; --a: 46%; }
+  & .gbg__particle:nth-child(10) { --img: url("../assets/pixel/course.png");     --l: 146; --ht: 38; --n: 8; --t: .5s;  inset: auto auto calc(var(--sol) - 8 * var(--px)) 0; --x0: calc(-1 * var(--hors)); --x1: 102vw; --de: 38%; --a: 62%; }
+  & .gbg__particle:nth-child(11) { --img: url("../assets/pixel/helico.png");     --l: 74;  --ht: 40; --n: 6; --t: .36s; inset: 14vh 0 auto auto; --x0: var(--hors); --x1: -102vw; --de: 52%; --a: 76%; --miroir: -1; }
+  & .gbg__particle:nth-child(12) { --img: url("../assets/pixel/escadrille.png"); --l: 128; --ht: 66; --n: 4; --t: .3s;  inset: 34vh auto auto 0; --x0: calc(-1 * var(--hors)); --x1: 102vw; --de: 66%; --a: 90%; }
+  & .gbg__particle:nth-child(13) { --img: url("../assets/pixel/robot.png");      --l: 34;  --ht: 50; --n: 8; --t: .7s;  inset: auto auto calc(var(--sol) - 10 * var(--px)) 0; --x0: calc(-1 * var(--hors)); --x1: 74vw; --de: 80%; --a: 100%; }
+  /* État de base, sans mouvement : les deux rangées de bornes, immobiles. Les scènes qui traversent n'existent
+     que si le navigateur sait lier une animation au défilement (décor : pas de repli en JavaScript). */
+  & .gbg__particle:nth-child(n+8) { visibility: hidden; }
+  @media (max-width: 699px) {   /* sur téléphone : une seule rangée de bornes, et des sprites plus discrets derrière le texte */
+    & .gbg__particle:nth-child(7) { display: none; }
+    & .gbg__particle { opacity: .45; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    & .gbg__particle::before { animation: va-image var(--t) steps(var(--n), jump-none) infinite; }
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      & .gbg__particle:nth-child(n) {   /* :nth-child(n) : même spécificité que la règle qui les masque plus haut */
+        visibility: visible;
+        animation: va-traverse linear both; animation-timeline: scroll(root block); animation-range: var(--de) var(--a);
+      }
+    }
+  }
+
+  /* Essai « A+ » (?variante=d) : les mêmes scènes en haute définition, peintes par generer_pixelart_hd.py (3 pixels
+     réels par pixel de la version A, donc --px vaut un tiers et peut être fractionnaire : l'image est lissée).
+     Trajets, ordre et durées restent ceux de la version A ; seules les planches et leurs tailles changent. */
+  &[data-pixel="hd"] {
+    & .gbg { --px: .62px; --sol: 12px; }
+    @media (min-width: 700px)  { & .gbg { --px: 1px; --sol: 18px; } }
+    @media (min-width: 1800px) { & .gbg { --px: 1.34px; --sol: 24px; } }
+    & .gbg__particle::before { image-rendering: auto; }
+    & .gbg__particle:nth-child(6)  { --img: url("../assets/pixel-hd/salle-1.webp");    --l: 480; --ht: 300; inset: auto auto calc(var(--sol) - 42 * var(--px)) 1vw; --x1: min(-70vw, calc(-1vw - var(--hors))); }   /* sort en entier, même sur téléphone */
+    & .gbg__particle:nth-child(7)  { --img: url("../assets/pixel-hd/salle-2.webp");    --l: 480; --ht: 300; inset: auto 1vw calc(var(--sol) - 42 * var(--px)) auto; }   /* une autre scène : la pince et la danse */
+    & .gbg__particle:nth-child(8)  { --img: url("../assets/pixel-hd/creatures.webp");  --l: 372; --ht: 270; inset: 14vh auto auto 0; }
+    & .gbg__particle:nth-child(9)  { --img: url("../assets/pixel-hd/vaisseau.webp");   --l: 300; --ht: 138; }
+    & .gbg__particle:nth-child(10) { --img: url("../assets/pixel-hd/course.webp");     --l: 534; --ht: 138; inset: auto auto calc(var(--sol) - 39 * var(--px)) 0; }
+    & .gbg__particle:nth-child(11) { --img: url("../assets/pixel-hd/helico.webp");     --l: 300; --ht: 222; inset: 12vh 0 auto auto; }
+    & .gbg__particle:nth-child(12) { --img: url("../assets/pixel-hd/escadrille.webp"); --l: 510; --ht: 258; --n: 8; --t: .6s; inset: 30vh auto auto 0; }
+
+    /* Le nom en tête (demande du client, 2026-12-20) : « MyGamingTips. » aux couleurs du logo textuel de l'app
+       (assets/logo/logo1.jpg : dégradé violet, bleu, cyan, et le point cyan lumineux), la promesse plus petite dessous.
+       Le <h1> garde la taille de la promesse : une grande police sur lui agrandirait aussi la hauteur de la ligne de la promesse. */
+    & .hero__title { --promesse: clamp(1.125rem, .8rem + 1.1vw, 2rem); font-size: var(--promesse); line-height: 1.2; }
+    & .hero__title > span:first-of-type { display: inline; margin: 0; font-size: 1em; }
+    & .hero__marque {
+      display: block; width: fit-content; margin: 0 auto .12em; font-size: min(3.4 * var(--promesse), 10.5vw); line-height: 1.08; white-space: nowrap;
+      background: linear-gradient(90deg, #833BF1, #5B78F6 45%, #34B7FF 75%, #03D9FF); -webkit-background-clip: text; background-clip: text;
+      color: transparent; -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 6px rgba(131, 59, 241, .65)) drop-shadow(0 0 20px rgba(3, 217, 255, .35));
+    }
+    & .hero__marque::after {
+      content: ""; display: inline-block; width: .16em; height: .16em; margin-inline-start: .04em; border-radius: 50%;
+      background: #13DFFF; box-shadow: 0 0 .08em #13DFFF, 0 0 .3em rgba(19, 223, 255, .85);
+    }
+
+    /* Le final (python generer_final.py, demande du client du 2026-12-20 : « un joueur bloqué qui, en consultant
+       MyGamingTips, trouve la solution dans son jeu ») : dans son fauteuil, il tombe deux fois dans le gouffre de son
+       jeu, ouvre MyGamingTips sur son téléphone, l'astuce s'affiche dans une bulle ; il passe, ouvre le coffre, bondit
+       de joie. La dernière particule devient la scène : ::before le joueur, ::after l'écran, accolés en --rdv.
+       Chaque planche a une rangée par état : background-position-x fait défiler les images, -y change d'état. */
+    --px-final: min(1px, calc(100vw / 660));           /* sous 660 px de large, la scène (630 pixels) rétrécit avec l'écran */
+    @media (min-width: 1800px) { --px-final: 1.34px; }
+    --scene: calc(178 * var(--px-final) + 12px);       /* bande laissée libre sous le pied de page pour le final */
+    & .gbg__particle:nth-child(13) {
+      --px: var(--px-final); --ht: 200; --n: 8; --tour: 1.1s;
+      --rdv: calc(50% - 15 * var(--px));               /* joueur (300 pixels) à gauche, écran (330) à droite : l'ensemble est centré */
+      inset: auto 0 calc(var(--sol) - 22 * var(--px)) 0; width: auto;
+    }
+    & .gbg__particle:nth-child(13)::before, & .gbg__particle:nth-child(13)::after {
+      content: ""; position: absolute; inset: 0 auto; width: calc(var(--l) * var(--px));
+      background: var(--img, none) 0 0 / calc(var(--n) * 100%) calc(var(--r) * 100%) no-repeat; animation: none;
+    }
+    & .gbg__particle:nth-child(13)::before { --img: var(--joueur, none); --l: 300; --r: 12; --n: 12; right: calc(100% - var(--rdv));   /* 12 images par tour : un geste plus fluide */
+      /* Ses bulles, dans la langue du site : une planche par langue, de la même grille que le joueur, posée par-dessus ;
+         les mêmes animations de position les font défiler ensemble. */
+      background: var(--bulles, none) 0 0 / calc(var(--n) * 100%) calc(var(--r) * 100%) no-repeat,
+                  var(--img, none) 0 0 / calc(var(--n) * 100%) calc(var(--r) * 100%) no-repeat; }
+    &[lang|="fr"] { --bulles: url("../assets/pixel-hd/final-bulles-fr.webp"); }
+    &[lang|="en"] { --bulles: url("../assets/pixel-hd/final-bulles-en.webp"); }
+    &[lang|="de"] { --bulles: url("../assets/pixel-hd/final-bulles-de.webp"); }
+    &[lang|="es"] { --bulles: url("../assets/pixel-hd/final-bulles-es.webp"); }
+    &[lang|="it"] { --bulles: url("../assets/pixel-hd/final-bulles-it.webp"); }
+    &[lang|="pt"] { --bulles: url("../assets/pixel-hd/final-bulles-pt.webp"); }
+    &[lang|="ru"] { --bulles: url("../assets/pixel-hd/final-bulles-ru.webp"); }
+    &[lang|="ar"] { --bulles: url("../assets/pixel-hd/final-bulles-ar.webp"); }
+    &[lang|="hi"] { --bulles: url("../assets/pixel-hd/final-bulles-hi.webp"); }
+    &[lang|="ja"] { --bulles: url("../assets/pixel-hd/final-bulles-ja.webp"); }
+    &[lang|="ko"] { --bulles: url("../assets/pixel-hd/final-bulles-ko.webp"); }
+    &[lang|="zh"] { --bulles: url("../assets/pixel-hd/final-bulles-zh.webp"); }
+    & .gbg__particle:nth-child(13)::after  { --img: var(--ecran, none);  --l: 330; --r: 10; left: var(--rdv); }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+        & .gbg__particle:nth-child(13) {
+          opacity: 1;
+          animation: va-entree linear both; animation-timeline: scroll(root block); animation-range: calc(100% - 90vh) calc(100% - 55vh);
+        }
+        & .gbg__particle:nth-child(13)::before { animation: va-cases var(--tour) steps(var(--n), jump-none) infinite, va-joueur-etat calc(17 * var(--tour)) step-end infinite; }
+        & .gbg__particle:nth-child(13)::after  { animation: va-cases var(--tour) steps(var(--n), jump-none) infinite, va-ecran-etat calc(17 * var(--tour)) step-end infinite; }
+        &:not([data-power="low"]) .site-footer { margin-bottom: var(--scene); }
+      }
+    }
+  }
+
+  /* Chaque section pose sa couleur : --t trait des enseignes, --h halo, --p cadres et textes sur surfaces,
+     --n1 / --n2 les deux nappes de lumière qui défilent avec elle. */
+  & .hero        { --t: var(--cyan);     --h: var(--cyan);    --p: var(--cyan-p);    --n1: var(--violet-n);  --n2: var(--cyan-p); }
+  & #features    { --t: var(--violet-c); --h: var(--violet-h); --p: var(--violet-p);  --n1: var(--violet-n);  --n2: var(--magenta-p); --penche: -1deg; }
+  & #mobile      { --t: var(--cyan);     --h: var(--cyan);    --p: var(--cyan-p);    --n1: var(--cyan-p);    --n2: var(--violet-n);  --penche: .8deg; }
+  & #windows     { --t: var(--magenta);  --h: var(--magenta); --p: var(--magenta-p); --n1: var(--magenta-p); --n2: var(--violet-n);  --penche: -.7deg; }
+  & #community   { --t: var(--vert);     --h: var(--vert);    --p: var(--vert-p);    --n1: var(--vert-p);    --n2: var(--cyan-p);    --penche: .9deg; --na1: .22; }
+  & #personalize { --t: var(--cyan);     --h: var(--cyan);    --p: var(--cyan-p);    --n1: var(--cyan-p);    --n2: var(--violet-n);  --penche: -.8deg; }
+  & #plus        { --t: var(--or);       --h: var(--or);      --p: var(--or-p);      --n1: var(--or-p);      --n2: var(--violet-plus); --penche: .7deg; --na1: .24; }
+
+  & .section { padding-block: var(--pad); }
+  & #mobile, & #windows, & #plus { padding-block: var(--pad); margin-block-start: 0; }   /* la V1 les règle par id */
+  & .hero { padding-block: 16px 28px; }
+  /* Les deux dégradés se referment avant les bords de la section : aucune couture entre deux couleurs. */
+  & .section::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(62% 300px at 50% 310px, rgba(var(--n1), var(--na1)), rgba(var(--n1), calc(var(--na1) * .45)) 45%, transparent 100%),
+      radial-gradient(46% 280px at 12% calc(100% - 300px), rgba(var(--n2), var(--na2)), transparent 100%),
+      radial-gradient(40% 240px at 90% calc(55% + 60px), rgba(var(--n1), calc(var(--na2) * .8)), transparent 100%);
+  }
+
+  /* ---------- Enseignes : h1 et les six h2 ---------- */
+  & .hero__title, & .section__title {
+    position: relative; isolation: isolate; display: block; width: fit-content; max-width: min(100%, 1160px);
+    margin: 0 auto; padding: clamp(12px, 1.6vw, 18px) clamp(16px, 3vw, 40px);
+    background: var(--fond-ens); border: 2px solid rgb(var(--t)); border-radius: 18px;
+    box-shadow: var(--ens-o1) rgba(var(--h), var(--ens-a1)), var(--ens-o2) rgba(var(--h), var(--ens-a2)), inset 0 0 22px rgba(var(--h), .18);
+    font-family: var(--ens); font-weight: 800; letter-spacing: .01em; text-align: center;
+    overflow-wrap: anywhere; text-wrap: balance;
+  }
+  /* Tubes de contour : le remplissage a la couleur exacte du caisson et recouvre la moitié intérieure du trait. */
+  & .hero__title > span { background: none; }   /* le mot en dégradé de la V1 redevient un tube comme les autres */
+  & .section__title, & .hero__title > span:not(:first-of-type) {
+    color: var(--fond-ens); -webkit-text-fill-color: var(--fond-ens);
+    -webkit-text-stroke: clamp(2.5px, .08em, 4.5px) color-mix(in srgb, rgb(var(--t)) 70%, #fff); paint-order: stroke fill;
+    text-shadow: 0 0 3px rgb(var(--h)), 0 0 10px rgba(var(--h), .9), 0 0 26px rgba(var(--h), .55);
+  }
+  & .section__title {
+    font-size: clamp(1.75rem, 1.3rem + 1.75vw, 2.75rem); line-height: 1.12;
+    rotate: calc(var(--penche, -1deg) * var(--sens));
+  }
+  /* Le câble qui branche l'enseigne : il reste dans le padding de sa propre section. */
+  & .section__title::before {
+    content: ""; position: absolute; inset-block-end: 100%; inset-inline-start: calc(50% - 1px);
+    width: 2px; height: calc(var(--pad) - 6px);
+    background: linear-gradient(to top, rgb(var(--t)), rgba(var(--t), 0)); box-shadow: 0 0 8px rgba(var(--h), .6);
+  }
+  /* Écritures denses et arabe (le contour casse les liaisons entre lettres) : lettres pleines claires, même halo. */
+  &:lang(zh) :is(.section__title, .hero__title > span:not(:first-of-type)),
+  &:lang(ja) :is(.section__title, .hero__title > span:not(:first-of-type)),
+  &:lang(ko) :is(.section__title, .hero__title > span:not(:first-of-type)),
+  &:lang(hi) :is(.section__title, .hero__title > span:not(:first-of-type)),
+  &:lang(ar) :is(.section__title, .hero__title > span:not(:first-of-type)) {
+    -webkit-text-stroke: 0; color: color-mix(in srgb, rgb(var(--t)) 45%, #fff); -webkit-text-fill-color: currentColor;
+    text-shadow: 0 0 10px rgba(var(--h), .9), 0 0 26px rgba(var(--h), .55); line-height: 1.3;
+  }
+
+  /* ---------- Plaques (sur-titres) : sous le titre, accrochées par une chaînette ---------- */
+  & .t-eyebrow {
+    position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+    background: var(--caisson); border: 1px solid rgba(var(--p), .65); border-radius: 9px;
+    box-shadow: var(--sur-o) rgba(var(--p), calc(var(--sur-a) * .6));
+    font: 600 .875rem/1.25 var(--ens); letter-spacing: 0; text-transform: none; color: rgb(var(--p));
+  }
+  & .section__head {
+    display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 12px;
+    max-width: none; margin: 0 auto 14px; text-align: center;
+  }
+  & .section__title { order: 1; }
+  & .section__head > .t-eyebrow { order: 2; }
+  & .section__intro { order: 3; margin: 0; max-width: 60ch; font-size: clamp(1rem, .95rem + .3vw, 1.125rem); }
+
+  /* ---------- Chaînettes : ce qui est suspendu tient à ce qui le porte ---------- */
+  & :where(.section__head > .t-eyebrow, .community > div > .t-eyebrow, .personalize > div > .t-eyebrow, .badge-plus-pill)::before,
+  & :where(.mobile-scene__text, .gallery__caption, .plus__free, .grid--features .card)::before,
+  & :where(.mobile-scene__text, .gallery__caption, .plus__free, .grid--features .card)::after {
+    content: ""; position: absolute; inset-block-end: 100%; width: 2px; height: calc(var(--chaine, 12px) + 4px);
+    background: repeating-linear-gradient(to bottom, rgba(var(--p), .9) 0 4px, transparent 4px 6px);
+  }
+  & :where(.section__head > .t-eyebrow, .community > div > .t-eyebrow, .personalize > div > .t-eyebrow, .badge-plus-pill)::before { inset-inline-start: calc(50% - 1px); height: 12px; }
+  & :where(.mobile-scene__text, .gallery__caption, .plus__free, .grid--features .card)::before { inset-inline-start: 22%; }
+  & :where(.mobile-scene__text, .gallery__caption, .plus__free, .grid--features .card)::after { inset-inline-end: 22%; }
+
+  /* ---------- Téléphones : le cadre prend le ratio réel des captures (la V1 en rognait 2,6 %) ---------- */
+  & .phone {
+    aspect-ratio: auto; height: auto; padding: 7px; border-radius: 30px;
+    background: var(--fond-ens); border: 2px solid rgb(var(--t));
+    box-shadow: var(--ens-o1) rgba(var(--h), var(--ens-a1)), var(--ens-o2) rgba(var(--h), var(--ens-a2));
+  }
+  & .phone__screen { aspect-ratio: 1280 / 2772; height: auto; border-radius: 22px; }
+  & .phone__notch { display: none; }   /* les captures montrent déjà la vraie barre d'état */
+
+  /* ================= 3. Header, navigation, tiroir, menu de langue, boutons ================= */
+  & .site-header { border-bottom: 0; }
+  & .site-header::after {
+    content: ""; position: absolute; inset-inline: 0; inset-block-end: -1px; height: 2px; pointer-events: none;
+    background: linear-gradient(calc(90deg * var(--sens)), rgb(var(--cyan-p)), rgb(var(--violet-n)));
+    box-shadow: 0 0 10px rgba(var(--cyan-p), .7); opacity: 0; transition: opacity var(--t-fast);
+  }
+  & .site-header.is-scrolled { background: rgba(7, 9, 18, .88); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  & .site-header.is-scrolled::after { opacity: 1; }
+  /* Trois colonnes : remplace les marges auto de la V1, dont un margin-left physique qui décollait les actions en arabe. */
+  & .site-header__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+  & .brand { min-height: 44px; font-family: var(--ens); font-weight: 800; letter-spacing: 0; }
+  & .site-nav { grid-column: 2; margin: 0; display: none; gap: 2px; }
+  & .header-actions { grid-column: 3; justify-self: end; margin: 0; }
+  & .burger { display: inline-flex; }
+  & .site-nav__link {
+    position: relative; min-height: 44px; padding: 0 10px; border-radius: 10px;
+    font: 600 .9375rem/1 var(--ens); color: var(--text-secondary); background: none;
+  }
+  & .site-nav__link::after {
+    content: ""; position: absolute; inset-inline: 10px; inset-block-end: 6px; height: 2px; border-radius: 2px;
+    background: rgb(var(--lien)); box-shadow: 0 0 8px rgba(var(--lien), .8);
+    transform: scaleX(0); transition: transform 200ms ease-out;
+  }
+  & .site-nav__link:hover, & .site-nav__link:focus-visible { color: var(--text-primary); background: none; }
+  & .site-nav__link:hover::after, & .site-nav__link:focus-visible::after { transform: scaleX(1); }
+  & :is(.site-nav__link, .drawer__link)[href="#features"]    { --lien: var(--violet-p); }
+  & :is(.site-nav__link, .drawer__link)[href="#mobile"]      { --lien: var(--cyan-p); }
+  & :is(.site-nav__link, .drawer__link)[href="#windows"]     { --lien: var(--magenta-p); }
+  & :is(.site-nav__link, .drawer__link)[href="#community"]   { --lien: var(--vert-p); }
+  & :is(.site-nav__link, .drawer__link)[href="#personalize"] { --lien: var(--cyan-p); }
+  & :is(.site-nav__link, .drawer__link)[href="#plus"]        { --lien: var(--or-p); }
+  /* « Télécharger » : une petite enseigne allumée, dans le header comme dans le tiroir. */
+  & :is(.site-nav__link, .drawer__link)[href="#download"] {
+    background: rgb(var(--violet)); color: #fff; border-radius: 12px;
+    box-shadow: 0 0 14px rgba(var(--violet), .75), 0 0 30px rgba(var(--violet), .35);
+  }
+  & .site-nav__link[href="#download"] { margin-inline-start: 8px; padding-inline: 16px; }
+  & .site-nav__link[href="#download"]::after { content: none; }
+  & .iconbtn, & .burger, & .drawer__close { min-width: 44px; height: 44px; border-radius: 12px; border-color: var(--border-strong); }
+  & .burger, & .drawer__close { width: 44px; }
+  & .iconbtn--lang { font: 600 .875rem/1 var(--ens); }
+  /* Tablette : un lien de téléchargement toujours à l'écran (le premier lien de store est sinon en fin de page). */
+  @media (min-width: 600px) and (max-width: 1023px) {
+    & .site-header__inner { grid-template-columns: minmax(0, 1fr) auto auto; }
+    & .site-nav { display: inline-flex; }
+    & .site-nav__link:not([href="#download"]) { display: none; }
+  }
+  /* Rubik 600 à 15 px est plus large que le Roboto de la V1 : la navigation complète arrive à 1024 px, pas à 900. */
+  @media (min-width: 1024px) {
+    & .site-nav { display: inline-flex; }
+    & .burger { display: none; }
+  }
+  @media (max-width: 359px) { & .header-actions { gap: 4px; } }
+
+  /* Menu de langue : jamais de display sur .lang-menu seul (c'est .is-open qui l'affiche). */
+  & .lang-menu {
+    padding: 6px; max-height: min(70vh, 30rem); background: var(--caisson);
+    border: 2px solid rgb(var(--cyan-p)); border-radius: 14px; box-shadow: var(--sur-o) rgba(var(--cyan-p), var(--sur-a)), 0 18px 40px rgba(0, 0, 0, .35);
+  }
+  & .lang-menu.is-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; min-width: min(20rem, calc(100vw - 16px)); }
+  & .lang-menu__opt { min-height: 44px; font-size: .9375rem; border-radius: 9px; }
+  & .lang-menu__opt[aria-current="true"] { background: rgba(var(--cyan-p), .14); color: rgb(var(--cyan-p)); }
+  & .lang-menu__flag { font-size: .8125rem; }
+  & .site-footer .lang-menu { top: auto; bottom: calc(100% + 8px); inset-inline-start: 0; inset-inline-end: auto; }
+  @media (max-width: 479px) {
+    /* Ancré au header entier : 12 options dans l'écran même à 320 px. */
+    & .site-header .lang-switch { position: static; }
+    & .site-header .lang-menu { inset-inline: 8px; min-width: 0; }
+  }
+
+  /* Tiroir : on ne touche pas à son transform (4 états fermé/ouvert × LTR/RTL de la V1). Fermé, il sort de l'ordre de tabulation. */
+  & .drawer { background: radial-gradient(90% 46% at 50% 0%, rgba(var(--violet-n), calc(var(--na1) * .9)), transparent 100%), var(--surface-solid); }
+  & .drawer:not(.is-open) { visibility: hidden; transition: transform var(--t-theme), visibility 0s linear .2s; }
+  & .drawer.is-open { visibility: visible; }
+  & .drawer__nav { gap: 2px; }
+  & .drawer__link {
+    display: flex; align-items: center; min-height: 48px; padding: 8px 12px; border-radius: 0;
+    border-block-end: 2px solid rgb(var(--lien)); box-shadow: 0 8px 12px -8px rgba(var(--lien), .8); font: 600 1.125rem/1.2 var(--ens);
+  }
+  & .drawer__link[href="#download"] { justify-content: center; margin-block-start: 16px; min-height: 52px; border: 0; border-radius: 12px; }
+
+  & .btn { min-height: 44px; border-width: 2px; border-radius: 12px; font-family: var(--ens); font-weight: 600; letter-spacing: 0; }
+  & .btn--lg { min-height: 52px; padding: 12px 24px; font-size: 1rem; }
+  /* Google Play domine : plein violet. Son halo est une couche à part, seule chose qui change au survol. */
+  & .btn--neon { position: relative; isolation: isolate; background: rgb(var(--violet)); color: #fff; border-color: rgb(var(--violet-c)); box-shadow: none; }
+  & .btn--neon::after {
+    content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 0 16px rgba(var(--violet), .95), 0 0 40px rgba(var(--violet), .55);
+    opacity: .6; animation: none; transition: opacity 120ms ease-out;
+  }
+  & .btn--neon:hover, & .btn--neon:focus-visible { background: rgb(var(--violet)); }
+  & .btn--neon:hover::after, & .btn--neon:focus-visible::after { opacity: 1; box-shadow: 0 0 16px rgba(var(--violet), .95), 0 0 40px rgba(var(--violet), .55); }
+  & .btn--ghost {
+    background: rgba(var(--cyan-p), .07); color: var(--text-primary); border-color: rgb(var(--cyan-p));
+    box-shadow: 0 0 10px rgba(var(--cyan-p), .35), inset 0 0 12px rgba(var(--cyan-p), .12);
+    transition: box-shadow 120ms ease-out, background-color 120ms ease-out;
+  }
+  & .btn--ghost:hover, & .btn--ghost:focus-visible {
+    background: rgba(var(--cyan-p), .16); border-color: rgb(var(--cyan-p));
+    box-shadow: 0 0 16px rgba(var(--cyan-p), .6), inset 0 0 12px rgba(var(--cyan-p), .2);
+  }
+
+  /* ================= 4. Héros : enseigne-titre, téléphone sur l'axe, texte à gauche, mât d'enseignes à droite ================= */
+  & .hero::before {
+    background:
+      radial-gradient(70% 340px at 50% 150px, rgba(var(--n1), calc(var(--na1) * 1.15)), rgba(var(--n1), calc(var(--na1) * .5)) 50%, transparent 100%),
+      radial-gradient(44% 300px at 10% calc(100% - 320px), rgba(var(--n2), calc(var(--na2) * 1.1)), transparent 100%),
+      radial-gradient(40% 280px at 92% calc(100% - 300px), rgba(var(--magenta-p), var(--na2)), transparent 100%);
+  }
+  & .hero__grid { --th: 232px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-items: center; align-items: center; gap: 14px 10px; text-align: center; }
+  /* Les deux conteneurs se dissolvent : leurs enfants deviennent les cases de la grille. Plus aucun badge en flux
+     ne peut écraser le téléphone (bug du thème sombre de la V1 : 26 px de large à 820 px). */
+  & .hero__content, & .hero__visual { display: contents; }
+  & .hero__visual::after { content: none; }
+  & .hero__content > *, & .hero__visual > * { grid-column: 1 / -1; }
+  & .hero__visual > .hero__halo { display: none; }
+
+  & .hero__title { order: 1; border-color: rgba(var(--violet-c), .4); box-shadow: inset 0 0 26px rgba(var(--violet), .22); line-height: 1.06; }
+  /* Couche allumée du cadre : c'est elle, et elle seule, qui grésille à l'allumage. */
+  & .hero__title::after {
+    content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; pointer-events: none;
+    border: 2px solid rgb(var(--violet-c));
+    box-shadow: var(--ens-o1) rgba(var(--violet-h), calc(var(--ens-a1) + .25)), var(--ens-o2) rgba(var(--violet-h), calc(var(--ens-a2) + .1));
+  }
+  & .hero__title > span:first-of-type {
+    display: block; margin-block-end: .16em; font-weight: 600; font-size: max(.5em, 1.25rem); line-height: 1.2;
+    color: #E2D0FF; text-shadow: 0 0 10px rgba(var(--violet-h), .95), 0 0 26px rgba(var(--violet-h), .6);
+  }
+  & .hero__eyebrow { order: 2; }
+  & .hero__eyebrow::before { content: ""; position: absolute; inset-block-end: 100%; inset-inline-start: calc(50% - 1px); width: 2px; height: 14px;
+    background: repeating-linear-gradient(to bottom, rgba(var(--p), .9) 0 4px, transparent 4px 6px); }
+  & .hero__subtitle { order: 3; margin: 0; max-width: 40ch; font-size: clamp(1rem, .95rem + .3vw, 1.125rem); line-height: 1.5; }
+  & .hero__ctas { order: 4; display: grid; gap: 10px; width: 100%; max-width: 24rem; margin: 0; }
+  & .trust {
+    order: 5; --p: var(--vert-p); margin: 0; padding: 10px 14px; gap: 6px 18px; justify-content: center;
+    border: var(--pan-b) solid rgba(var(--p), var(--pan-a)); border-radius: 12px; backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  & .trust__item { text-align: start; }
+  & .trust__item strong { font: 800 1.0625rem/1 var(--ens); color: rgb(var(--p)); }
+
+  /* Badges du héros : petites enseignes, chacune dans sa case — jamais en absolu sur le téléphone. */
+  & .hero__badge {
+    order: 6; position: relative; inset: auto; z-index: 1; animation: none; translate: none; transform: none;
+    padding: 8px 14px; border-radius: 10px; background: var(--fond-ens); border: 2px solid rgb(var(--t)); color: rgb(var(--t));
+    box-shadow: var(--ens-o1) rgba(var(--h), var(--ens-a1)), var(--ens-o2) rgba(var(--h), var(--ens-a2));
+    font: 600 .875rem/1 var(--ens); letter-spacing: .02em;
+  }
+  & .hero__badge::after { content: none; }
+  & .hero__badge--new  { --t: var(--violet-c); --h: var(--violet-h); rotate: calc(-3deg * var(--sens)); }
+  & .hero__badge--free { --t: var(--vert);     --h: var(--vert);   rotate: calc(2deg * var(--sens)); }
+  & .hero__badge--lang { --t: var(--cyan);     --h: var(--cyan);   rotate: calc(-2deg * var(--sens)); }
+  & .hero__visual > .hero__badge--new { display: none; }
+  & .hero__visual > .hero__badge--free { grid-column: 1; justify-self: end; }
+  & .hero__visual > .hero__badge--lang { grid-column: 2; justify-self: start; }
+  /* Largeur explicite : le cadre ne dépend plus du chargement de l'image. */
+  & .hero__visual > .phone--hero { order: 7; width: var(--th); max-width: none; animation: none; transform: none; rotate: calc(2deg * var(--sens)); }
+
+  @media (min-width: 480px) and (max-width: 819px) { & .hero__visual > .hero__badge--new { display: inline-flex; } }
+  @media (min-width: 600px) and (max-width: 819px) { & .hero__grid { --th: 256px; } }
+  @media (max-width: 339px) { & .hero__title { padding-inline: 10px; } }
+
+  @media (min-width: 820px) and (max-width: 1099px) {
+    & .hero__grid {
+      --th: 264px; grid-template-columns: auto auto minmax(0, 1fr) auto; justify-items: start; gap: 14px 12px; text-align: start;
+      grid-template-rows: auto minmax(0, 1fr) auto auto auto auto auto minmax(0, 1fr);
+    }
+    & .hero__title { grid-column: 1 / -1; grid-row: 1; justify-self: center; margin-block-end: 8px; }
+    & .hero__eyebrow::before { content: none; }
+    & .hero__content > .hero__eyebrow { grid-column: 1 / 4; grid-row: 3; }
+    & .hero__content > .hero__subtitle { grid-column: 1 / 4; grid-row: 4; max-width: 46ch; }
+    & .hero__content > .hero__ctas { grid-column: 1 / 4; grid-row: 5; }
+    & .hero__content > .trust { grid-column: 1 / 4; grid-row: 6; justify-content: flex-start; }
+    & .hero__visual > .hero__badge { grid-row: 7; display: inline-flex; justify-self: start; }
+    & .hero__visual > .hero__badge--new { grid-column: 1; }
+    & .hero__visual > .hero__badge--free { grid-column: 2; }
+    & .hero__visual > .hero__badge--lang { grid-column: 3; }
+    & .hero__visual > .phone--hero { grid-column: 4; grid-row: 2 / 9; align-self: center; margin-inline-start: 20px; }
+  }
+  @media (min-width: 1100px) {
+    /* Les deux rangées 1fr centrent les ailes sur la hauteur du téléphone. Colonne du milieu à largeur fixe :
+       en auto, le titre qui traverse la grille l'élargissait et décollait le mât du téléphone. */
+    & .hero__grid {
+      --th: 264px; grid-template-columns: minmax(0, 24rem) var(--th) minmax(0, 24rem); justify-content: center; justify-items: start;
+      grid-template-rows: auto minmax(0, 1fr) auto auto auto auto minmax(0, 1fr);
+      gap: 14px clamp(24px, 4vw, 64px); text-align: start;
+    }
+    & .hero__title { grid-column: 1 / -1; grid-row: 1; justify-self: center; margin-block-end: 8px; }
+    & .hero__eyebrow::before { content: none; }
+    & .hero__content > .hero__eyebrow { grid-column: 1; grid-row: 3; }
+    & .hero__content > .hero__subtitle { grid-column: 1; grid-row: 4; }
+    & .hero__content > .hero__ctas { grid-column: 1; grid-row: 5 / span 2; align-self: start; }
+    & .hero__visual > .phone--hero { grid-column: 2; grid-row: 2 / 8; align-self: center; }
+    /* Le mât : le halo flou de la V1, recyclé en tube vertical qui porte les badges puis le bandeau de confiance. */
+    & .hero__visual > .hero__halo {
+      display: block; position: static; grid-column: 3; grid-row: 3 / 7; justify-self: start; align-self: stretch;
+      width: 2px; height: auto; margin-block: -12px; margin-inline-start: 30px; border-radius: 2px; filter: none; animation: none; opacity: 1;
+      background: linear-gradient(rgb(var(--violet-c)), rgb(var(--vert)), rgb(var(--cyan)), rgb(var(--vert)));
+      box-shadow: 0 0 10px rgba(var(--cyan), .7); transform-origin: 50% 0;
+    }
+    & .hero__visual > .hero__badge { grid-column: 3; justify-self: start; display: inline-flex; padding: 10px 18px; font-size: 1rem; }
+    & .hero__visual > .hero__badge--new { grid-row: 3; }
+    & .hero__visual > .hero__badge--free { grid-row: 4; margin-inline-start: 22px; }
+    & .hero__visual > .hero__badge--lang { grid-row: 5; }
+    & .hero__content > .trust { grid-column: 3; grid-row: 6; justify-self: start; justify-content: flex-start; position: relative; z-index: 1; max-width: 21rem; }
+  }
+  @media (min-width: 1600px) {
+    & .hero__grid { --th: 300px; grid-template-columns: minmax(0, 30rem) var(--th) minmax(0, 30rem); }
+    & .hero__title { max-width: min(100%, 1320px); }
+    & .hero__ctas { max-width: 26rem; }
+  }
+
+  /* ================= 5. Fonctionnalités : six enseignes de six couleurs, suspendues à un rail ================= */
+  & .grid--features { --chaine: 16px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--chaine); margin-block-start: 30px; }
+  & .grid--features::before {
+    content: ""; position: absolute; inset-inline: 2%; inset-block-end: calc(100% + var(--chaine)); height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgb(var(--t)) 6%, rgb(var(--t)) 94%, transparent); box-shadow: 0 0 8px rgba(var(--h), .7);
+  }
+  /* Même valeur au survol : ces cartes ne sont pas cliquables, elles ne réagissent pas. */
+  & .grid--features .card {
+    position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: start;
+    padding: 16px 18px; border: 2px solid rgb(var(--p)); border-radius: 16px;
+    transform: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  & .grid--features .card:nth-child(1) { --t: var(--violet-c); --h: var(--violet-h); --p: var(--violet-p); --r: -.8deg; }
+  & .grid--features .card:nth-child(2) { --t: var(--cyan);     --h: var(--cyan);    --p: var(--cyan-p);    --r: .6deg; }
+  & .grid--features .card:nth-child(3) { --t: var(--magenta);  --h: var(--magenta); --p: var(--magenta-p); --r: -.5deg; }
+  & .grid--features .card:nth-child(4) { --t: var(--cyan);     --h: var(--cyan);    --p: var(--cyan-p);    --r: .7deg; }
+  & .grid--features .card:nth-child(5) { --t: var(--vert);     --h: var(--vert);    --p: var(--vert-p);    --r: -.6deg; }
+  & .grid--features .card:nth-child(6) { --t: var(--violet-c); --h: var(--violet-h); --p: var(--violet-p); --r: .8deg; }
+  /* Le pictogramme : un petit globe allumé, sombre dans les deux thèmes. */
+  & .feature__icon {
+    grid-row: 1 / span 2; width: 48px; height: 48px; margin: 0; border-radius: 50%;
+    background: var(--fond-ens); border: 2px solid rgb(var(--t)); color: rgb(var(--t));
+    box-shadow: 0 0 10px rgba(var(--h), .65), inset 0 0 10px rgba(var(--h), .3);
+  }
+  & .feature__title { margin: 0; font: 600 var(--fs-headline)/1.2 var(--ens); letter-spacing: 0; color: rgb(var(--p)); }
+  @media (min-width: 700px) {
+    & .grid--features { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+    & .grid--features .card { rotate: calc(var(--r, 0deg) * var(--sens)); }
+  }
+  @media (min-width: 1024px) { & .grid--features { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  /* ================= 6. Mobile : six téléphones en quinconce, numéro au coin haut, texte suspendu dessous ================= */
+  /* Surfaces de contenu : même caisson, teinté et éclairé par la couleur --p de l'élément. */
+  & :where(.grid--features .card, .mobile-scene__text, .gallery__caption, .trust, .plus__free, .download-grid > .download-card) {
+    background: linear-gradient(180deg, rgba(var(--p), var(--sur-t)), rgba(var(--p), 0) 75%), var(--caisson);
+    box-shadow: var(--sur-o) rgba(var(--p), var(--sur-a));
+  }
+  & .mobile-scenes {
+    --tel: min(100%, 160px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 15px; align-items: start;
+    max-width: 1040px; margin-inline: auto; padding: 0;
+  }
+  & .mobile-scene { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; margin: 0; text-align: start; }
+  /* Quinconce par marge, pas par transform : la section grandit avec. */
+  & .mobile-scene:nth-child(even) { margin-block-start: 36px; }
+  & .mobile-scene:nth-child(4) { --t: var(--magenta); --h: var(--magenta); --p: var(--magenta-p); }
+  /* ORDRE à toutes les largeurs : dans les fiches 02, 04 et 06 le texte précède le téléphone dans le DOM. */
+  & .mobile-scene__phone { order: 1; display: grid; justify-items: center; width: var(--tel); transform: none; }
+  & .mobile-scene__text {
+    order: 2; position: relative; width: 100%; max-width: 300px; margin-block-start: 12px; padding: 9px 10px 11px;
+    border: var(--pan-b) solid rgba(var(--p), var(--pan-a)); border-radius: 12px; text-align: start; overflow-wrap: anywhere; hyphens: auto;
+  }
+  & .mobile-scene__phone .phone { grid-row: 2; width: 100%; max-width: none; border-radius: 24px; }
+  & .mobile-scene__phone .phone__screen { border: 0; border-radius: 17px; }
+  & .phone--tilt-l { transform: none; rotate: calc(-1.5deg * var(--sens)); }
+  & .phone--tilt-r { transform: none; rotate: calc(1.5deg * var(--sens)); }
+  /* Le numéro est DANS le flux, juste au-dessus du coin haut de fin du téléphone : il ne recouvre pas l'écran. */
+  & .step-badge {
+    position: static; grid-row: 1; justify-self: end; margin-block: 0 6px; margin-inline: 0 -2px; min-width: 44px; height: 30px;
+    border-radius: 10px; background: var(--fond-ens); border: 2px solid rgb(var(--t)); color: rgb(var(--t));
+    box-shadow: var(--ens-o1) rgba(var(--h), var(--ens-a1));
+    font: 800 .9375rem/1 var(--ens); letter-spacing: .02em; rotate: calc(4deg * var(--sens));
+  }
+  & .step-badge::after { content: none; }
+  & .scene-title { margin: 0 0 4px; font: 600 var(--fs-headline)/1.2 var(--ens); letter-spacing: 0; color: rgb(var(--p)); }
+  & .scene-desc { margin: 0; max-width: none; font-size: .9375rem; }
+  @media (max-width: 339px) {
+    & .mobile-scenes { --tel: 200px; grid-template-columns: minmax(0, 1fr); }
+    & .mobile-scene:nth-child(even) { margin-block-start: 0; }
+  }
+  @media (min-width: 700px) {
+    & .mobile-scenes { --tel: clamp(190px, 17vw, 13.5rem); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px clamp(20px, 3vw, 48px); }
+    & .mobile-scene:nth-child(even) { margin-block-start: 0; }
+    & .mobile-scene:nth-child(3n + 2) { margin-block-start: 32px; }
+    & .mobile-scene__text { padding: 10px 12px 12px; }
+    & .scene-desc { font-size: 1rem; }
+    & .mobile-scene__phone .phone { border-radius: 30px; }
+    & .mobile-scene__phone .phone__screen { border-radius: 22px; }
+    & .phone--tilt-l { rotate: calc(-2deg * var(--sens)); }
+    & .phone--tilt-r { rotate: calc(1.8deg * var(--sens)); }
+  }
+
+  /* ================= 7. Windows : la démo du client dans un caisson magenta, puis une frise de vitrines ================= */
+  & #windows .section__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 10px; }
+  & #windows .section__title, & #windows .section__intro { grid-column: 1 / -1; }
+  & #windows .section__head > .t-eyebrow { justify-self: end; }
+  /* L'or reste à Plus : c'est justement ce que dit cette plaque. */
+  & .badge-plus-pill {
+    --p: var(--or-p); order: 2; justify-self: start; position: relative; margin: 0; padding: 5px 12px; border-radius: 9px;
+    background: var(--caisson); border: 1px solid rgba(var(--p), .65); color: rgb(var(--p));
+    box-shadow: var(--sur-o) rgba(var(--p), calc(var(--sur-a) * .6)); font: 600 .875rem/1.25 var(--ens); letter-spacing: 0;
+  }
+  & .windows-feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: center; max-width: 1040px; margin-inline: auto; }
+  @media (min-width: 820px) { & .windows-feature { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(28px, 3vw, 40px); max-width: 940px; } }
+  & .overlay-demo {
+    background: var(--caisson); border: 2px solid rgb(var(--t)); border-radius: 16px;
+    box-shadow: var(--ens-o1) rgba(var(--h), var(--ens-a1)), var(--ens-o2) rgba(var(--h), var(--ens-a2));
+  }
+  & .overlay-demo:hover { box-shadow: var(--ens-o1) rgba(var(--h), var(--ens-a1)), var(--ens-o2) rgba(var(--h), var(--ens-a2)); }
+  /* La scène montre la fenêtre de l'app ENTIÈRE (672×820) ; au clic, seul le lecteur vidéo vient se poser dessus. */
+  & .overlay-demo { max-width: 440px; margin-inline: auto; }
+  & .overlay-demo__stage { aspect-ratio: 672 / 820; }
+  & .overlay-demo__stage:focus-visible { outline-offset: -4px; }
+  /* L'indice descend en bas de la scène : la capture reste lisible avant le clic. */
+  & .overlay-demo__hint {
+    align-items: flex-end; padding: 14px; background: linear-gradient(to top, rgb(7 9 18 / .88), transparent 46%);
+    font: 600 .9375rem/1.3 var(--ens); letter-spacing: 0; text-transform: none; text-align: center;
+  }
+  & .overlay-demo__handle {
+    border-radius: 0; border-start-start-radius: 14px; border-end-start-radius: 14px;
+  }
+  & .overlay-demo__handle:focus-visible { outline: 2px solid rgb(var(--cyan)); outline-offset: -4px; }
+  /* NE PAS redéclarer opacity ni transform du lecteur : les états .is-active et les règles arabes de la V1 pilotent son entrée.
+     C'est la seule fenêtre du lecteur (940×612, recadrée dans la capture), plus large que l'app comme dans le produit ; il s'allume en cyan quand il sort. */
+  & .overlay-demo__player { aspect-ratio: 940 / 612; width: 94%; inset-inline-end: 3%; bottom: auto; top: 17%; overflow: visible; border: 2px solid transparent; box-shadow: none; }
+  & .overlay-demo__player img { border-radius: 12px; }
+  & .overlay-demo.is-active .overlay-demo__player { border-color: rgb(var(--cyan)); box-shadow: 0 0 14px rgba(var(--cyan), .7), 0 0 34px rgba(var(--cyan), .35); }
+  /* La pastille « sans pub » se pose AU-DESSUS du lecteur, pas sur sa capture. */
+  & .overlay-demo__ad-badge {
+    inset-block: auto calc(100% + 8px); inset-inline: auto 0; inline-size: max-content; max-inline-size: 180%;
+    padding: 4px 8px; background: var(--fond-ens); border-color: rgb(var(--vert)); color: rgb(var(--vert));
+    font: 600 .8125rem/1.2 var(--ens); letter-spacing: 0; white-space: normal; text-shadow: none;
+  }
+  & .overlay-demo__toggle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 0; padding: 12px; gap: 8px 10px; }
+  & .overlay-demo__toggle .btn { padding-inline: 8px; font-size: .875rem; }
+  & .overlay-demo__status { grid-column: 1 / -1; text-align: center; }
+  @media (min-width: 700px) {
+    & .overlay-demo__toggle { display: flex; }
+    & .overlay-demo__toggle .btn { padding-inline: 18px; font-size: 1rem; }
+  }
+  & .overlay-demo__status strong { color: rgb(var(--vert-p)); }
+  & .windows-feature__bullets { margin: 0; gap: 14px; }
+  & .bullet { align-items: center; }
+  & .bullet .t-body { font-size: 1.0625rem; color: var(--text-primary); }
+  & .bullet__icon { border-radius: 50%; background: var(--fond-ens); border: 2px solid rgb(var(--vert)); color: rgb(var(--vert)); box-shadow: 0 0 10px rgba(var(--vert), .55); }
+
+  /* Galerie : chaque vitrine reçoit le ratio réel de sa capture (--ar ; les attributs width/height du HTML disent 16:9
+     à tort) et un coefficient de hauteur (--k). Ni étirée ni rognée, aucune barre de fenêtre ajoutée. */
+  & .windows-gallery {
+    --hv: 250px; container-type: inline-size; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 20px;
+    grid-template-columns: none; padding: 0; overflow: visible;
+    margin: 30px 0 0 !important;   /* bat le margin-top en style inline de la galerie */
+  }
+  /* Sous 700 px : une vitrine par rangée, le panonceau SOUS sa capture (pas à côté en alternance :
+     le client a fait remplacer cette disposition dans la section mobile). */
+  & .windows-gallery__item {
+    --ar: .82; --vit: calc(var(--hv) * var(--ar) + 16px);
+    flex: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center;
+    max-width: none; margin: 0; grid-column: auto; transform: none;
+  }
+  & .windows-gallery__item:hover { transform: none; }
+  & .windows-gallery__item--a { --ar: .87; }   /* la fenêtre d'accueil est un peu plus large que les quatre autres (672×820) */
+  & .windows-gallery__item > .window { width: var(--vit); }
+  & .windows-gallery__item > .gallery__caption { width: min(100%, 21rem); }
+  & .window.window--sm {
+    z-index: 1; width: 100%; max-width: none; margin: 0; padding: 6px; background: var(--fond-ens);
+    border: 2px solid rgb(var(--t)); border-radius: 14px;
+    box-shadow: var(--ens-o1) rgba(var(--h), var(--ens-a1)), var(--ens-o2) rgba(var(--h), var(--ens-a2));
+  }
+  & .window--sm .window__body { background: var(--fond-ens); }
+  & .window--sm .window__body img { display: block; width: 100%; height: var(--hv); object-fit: contain; border-radius: 8px; }
+  & .gallery__caption {
+    position: relative; display: grid; gap: 2px; max-width: none; padding: 10px 12px;
+    border: var(--pan-b) solid rgba(var(--p), var(--pan-a)); border-radius: 12px; text-align: start; overflow-wrap: anywhere; hyphens: auto;
+    margin-top: 12px !important;   /* bat le margin-top en style inline des 6 légendes */
+  }
+  & .gallery__caption strong { display: block; font: 600 1.125rem/1.2 var(--ens); color: rgb(var(--p)); }
+  & .gallery__caption .t-body { display: block; font-size: .9375rem; }
+  @media (min-width: 700px) {
+    & .windows-gallery { --hv: 320px; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 28px 24px; }
+    & .windows-gallery__item { width: var(--vit); rotate: calc(var(--r, 0deg) * var(--sens)); }
+    & .windows-gallery__item > .window, & .windows-gallery__item > .gallery__caption { width: 100%; }
+    & .windows-gallery__item--a { --r: -1.2deg; }
+    & .windows-gallery__item--b { --r: .8deg; }
+    & .windows-gallery__item--c { --r: -.6deg; }
+    & .windows-gallery__item--d { --r: .9deg; }
+    & .windows-gallery__item--e { --r: -1deg; }
+  }
+  @media (min-width: 1100px) and (max-width: 1399px) {
+    /* 3 + 2 : saut de ligne forcé après la troisième vitrine. */
+    & .windows-gallery::before { content: ""; flex-basis: 100%; height: 0; order: 2; margin-block: -14px; }
+    & .windows-gallery__item--a, & .windows-gallery__item--b, & .windows-gallery__item--c { order: 1; }
+    & .windows-gallery__item--d, & .windows-gallery__item--e { order: 3; }
+  }
+  @media (min-width: 1400px) {
+    /* Une seule rangée qui remplit la largeur. 4,15 = 0,87 + 4 × 0,82 ; 162 px = 4 écarts + 5 cadres + 2 px de garde. */
+    & .windows-gallery { --hv: calc((100cqi - 162px) / 4.15); flex-wrap: nowrap; gap: 20px; }
+  }
+
+  /* ================= 8. Communauté : l'IA à gauche, le téléphone sur l'axe, « vous » et les stats à droite ================= */
+  & .community { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-items: center; align-items: center; gap: 14px 12px; }
+  & .community > div:last-child { display: contents; }
+  & .community > div:last-child > * { grid-column: 1 / -1; margin-top: 0 !important; }   /* 6 margin-top en style inline */
+  & #community-title { order: 1; }
+  & .community > div > .t-eyebrow { order: 2; }
+  /* Sur téléphone, les trois stats tiennent à côté du téléphone au lieu de s'empiler en fin de section. */
+  & .community > div:first-child { order: 3; grid-column: 1; justify-self: end; }
+  & .community > div:first-child .phone { width: min(100%, 163px); max-width: none; margin: 0 !important; border-radius: 24px; }   /* margin-inline:auto en style inline */
+  & .community > div:first-child .phone__screen { border-radius: 17px; }
+  & .community > div:last-child > .community__stats { order: 3; grid-column: 2; justify-self: start; width: 100%; max-width: 13rem; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  & .community > div:last-child > p { order: 4; max-width: 62ch; }
+  & .community > div:last-child > div:nth-of-type(1) { order: 5; max-width: 62ch; }
+  & .community > div:last-child > div:nth-of-type(2) { order: 6; max-width: 62ch; }
+  & .community .t-body { font-size: var(--fs-body); }
+  & .community > div:last-child > div > p { margin-top: 6px !important; }   /* margin-top en style inline */
+  /* « IA contributrice » sortait dorée en V1 par accident de cascade : l'or reste à Plus. */
+  & .crown {
+    --p: var(--cyan-p); padding: 5px 12px; border-radius: 9px; background: var(--caisson); border: 1px solid rgba(var(--p), .65); color: rgb(var(--p));
+    box-shadow: var(--sur-o) rgba(var(--p), calc(var(--sur-a) * .6)); font: 600 .875rem/1.25 var(--ens); letter-spacing: 0;
+  }
+  /* Second sur-titre : un intertitre, pas une plaque. */
+  & .community > div:last-child > div > .t-eyebrow { padding: 0; border: 0; background: none; box-shadow: none; font-size: 1.125rem; }
+  /* Stats : cartes encadrées (demande du client), chiffres en tubes de contour. Fond en aplat : c'est le remplissage des chiffres. */
+  & .community__stats .stat {
+    transform: none; padding: 12px 10px; border: 2px solid rgb(var(--p)); border-radius: 14px; background: var(--caisson);
+    box-shadow: var(--sur-o) rgba(var(--p), var(--sur-a));
+  }
+  & .community__stats .stat::after { content: none; }
+  & .community__stats .stat--accent { --p: var(--violet-p); padding: 8px; }
+  & .community__stats .stat--infinity { --p: var(--cyan-p); }
+  & .stat__img { width: 100%; border-radius: 8px; }
+  & .stat__num {
+    direction: ltr; unicode-bidi: isolate; white-space: nowrap; font: 800 clamp(2rem, 1.7rem + 1.2vw, 2.75rem)/1 var(--ens);
+    color: var(--caisson); -webkit-text-fill-color: var(--caisson);
+    -webkit-text-stroke: clamp(2.5px, .08em, 3.5px) rgb(var(--p)); paint-order: stroke fill;
+    text-shadow: 0 0 10px rgba(var(--p), calc(var(--sur-a) * 1.6));
+  }
+  & .stat--accent .stat__num, & .stat--infinity .stat__num { color: var(--caisson); font-size: clamp(2rem, 1.7rem + 1.2vw, 2.75rem); }
+  & .stat__label { margin-top: 6px; }
+  @media (min-width: 700px) and (max-width: 1099px) {
+    & .community { grid-template-columns: auto minmax(0, 1fr); justify-items: start; gap: 14px 32px; }
+    & #community-title, & .community > div > .t-eyebrow { justify-self: center; }
+    & .community > div:first-child { grid-column: 1; grid-row: 3 / span 4; justify-self: center; align-self: center; }
+    & .community > div:first-child .phone { width: 220px; border-radius: 30px; }
+    & .community > div:first-child .phone__screen { border-radius: 22px; }
+    & .community > div:last-child > p, & .community > div:last-child > div { grid-column: 2; }
+    & .community > div:last-child > .community__stats { order: 7; grid-column: 2; max-width: 34rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); }
+    & .stat__num, & .stat--accent .stat__num, & .stat--infinity .stat__num { font-size: 1.75rem; }
+  }
+  @media (min-width: 1100px) {
+    & .community { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); justify-items: start; gap: 14px clamp(32px, 4vw, 56px); }
+    & #community-title { grid-row: 1; justify-self: center; }
+    & .community > div > .t-eyebrow { grid-row: 2; justify-self: center; }
+    & .community > div:first-child { grid-column: 2; grid-row: 3 / span 2; justify-self: center; }
+    & .community > div:first-child .phone { width: 240px; border-radius: 30px; }
+    & .community > div:first-child .phone__screen { border-radius: 22px; }
+    & .community > div:last-child > p { grid-column: 1; grid-row: 3; justify-self: end; align-self: end; width: 100%; max-width: 27rem; }
+    & .community > div:last-child > div:nth-of-type(1) { grid-column: 1; grid-row: 4; justify-self: end; align-self: start; width: 100%; max-width: 27rem; }
+    & .community > div:last-child > div:nth-of-type(2) { grid-column: 3; grid-row: 3; align-self: end; max-width: 27rem; }
+    & .community > div:last-child > .community__stats { order: 7; grid-column: 3; grid-row: 4; align-self: start; max-width: 27rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    & .community__stats .stat--accent { grid-column: 1 / -1; }
+  }
+
+  /* ================= 9. Personnalisation : enseigne, texte et interrupteur d'un côté, téléphone de l'autre (réglage du client) ================= */
+  & .personalize { --ecart: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; max-width: 1100px; margin-inline: auto; }
+  & .personalize > div:first-child { display: grid; justify-items: center; align-content: center; gap: 12px; text-align: center; }
+  & .personalize > div:first-child > * { margin-top: 0 !important; }   /* margin-top en style inline du h2 et de l'intro */
+  & #personalize-title { order: 1; }
+  & .personalize > div:first-child > .t-eyebrow { order: 2; }
+  & .personalize > div:first-child > p { order: 3; max-width: 44ch !important; font-size: var(--fs-body); }   /* l'inline dit 48ch */
+  /* Boîtier de l'interrupteur : une enseigne, sombre dans les deux thèmes. Il ne pilote QUE l'écran du téléphone. */
+  & .theme-demo {
+    order: 4; position: relative; padding: 10px 16px; gap: 14px;
+    background: var(--fond-ens); border: 2px solid rgb(var(--cyan)); border-radius: 16px; backdrop-filter: none; -webkit-backdrop-filter: none;
+    box-shadow: var(--ens-o1) rgba(var(--cyan), var(--ens-a1)), var(--ens-o2) rgba(var(--cyan), var(--ens-a2));
+  }
+  /* Le câble de l'interrupteur vers l'aperçu qu'il commande. */
+  & .theme-demo::after {
+    content: ""; position: absolute; inset-block-start: 100%; inset-inline-start: calc(50% - 1px); width: 2px; height: 18px;
+    background: rgb(var(--cyan)); box-shadow: 0 0 8px rgba(var(--cyan), .8);
+  }
+  & .theme-demo .t-label { font: 600 .9375rem/1.2 var(--ens); letter-spacing: 0; text-transform: none; color: #EAF0FF; text-align: start; }
+  & .theme-demo .t-body { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px !important; }   /* margin-top en style inline */
+  & .switch--phone { width: 72px; height: 44px; border-radius: 22px; border: 2px solid rgb(var(--cyan)); background: #070912; box-shadow: 0 0 10px rgba(var(--cyan), .5), inset 0 0 10px rgba(var(--cyan), .25); }
+  /* Les deux positions du curseur sont redéclarées : nuit à la fin, jour au début. */
+  & .switch--phone .switch__thumb { top: 3px; width: 34px; height: 34px; inset-inline-start: calc(100% - 37px); }
+  & [data-phone-theme-demo].is-day .switch--phone .switch__thumb { inset-inline-start: 3px; }
+  /* Pastilles : pilotées par .is-day du conteneur, jamais par .is-on (classe figée dans le HTML). */
+  & .theme-demo__pill { padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .2); background: none; box-shadow: none; color: #8791AE; font: 600 .875rem/1.2 var(--ens); }
+  & .theme-demo__pill--night { color: rgb(var(--cyan)); border-color: rgb(var(--cyan)); background: rgba(var(--cyan), .12); box-shadow: 0 0 10px rgba(var(--cyan), .5); }
+  & [data-phone-theme-demo].is-day .theme-demo__pill--night { color: #8791AE; border-color: rgba(255, 255, 255, .2); background: none; box-shadow: none; }
+  & [data-phone-theme-demo].is-day .theme-demo__pill--day { color: rgb(var(--or)); border-color: rgb(var(--or)); background: rgba(var(--or), .12); box-shadow: 0 0 10px rgba(var(--or), .5); }
+
+  & .personalize__figure { display: grid; grid-template-columns: auto auto; justify-content: space-between; row-gap: 10px; width: 232px; max-width: 100%; margin: 0; }
+  /* Jour et Nuit : deux petites enseignes dans le flux, aux deux coins hauts, à la même hauteur ; une seule est allumée. */
+  & .personalize .personalize__figure .personalize__badge-night,
+  & .personalize .personalize__figure .personalize__badge-day {
+    display: none; position: static; inset: auto; grid-row: 1; transform: none; padding: 7px 12px; border-radius: 10px;
+    background: var(--fond-ens); border: 2px solid rgb(var(--t)); color: rgb(var(--t)); box-shadow: none; opacity: .45;
+    font: 600 .875rem/1 var(--ens); letter-spacing: 0; transition: opacity 200ms ease-out;
+  }
+  & .personalize .personalize__figure .personalize__badge-night::after, & .personalize .personalize__figure .personalize__badge-day::after { content: none; }
+  & .personalize .personalize__figure .personalize__badge-day { --t: var(--or); --h: var(--or); grid-column: 1; justify-self: start; rotate: calc(-4deg * var(--sens)); }
+  & .personalize .personalize__figure .personalize__badge-night { --t: var(--cyan); --h: var(--cyan); grid-column: 2; justify-self: end; rotate: calc(4deg * var(--sens)); }
+  & .personalize__figure:not(.is-day) .personalize__badge-night,
+  & .personalize__figure.is-day .personalize__badge-day { opacity: 1; box-shadow: var(--ens-o1) rgba(var(--h), var(--ens-a1)), var(--ens-o2) rgba(var(--h), var(--ens-a2)); }
+  /* NE PAS toucher à position ni à opacity des deux images : le fondu de 400 ms reste celui de la V1. */
+  & .phone--themable { grid-column: 1 / -1; grid-row: 2; width: 100%; max-width: none; margin: 0; transform: none; rotate: calc(-1.5deg * var(--sens)); }
+  /* L'or du mode jour : le soleil, seul autre usage de l'or avec Plus. */
+  & .phone--themable.is-day { --t: var(--or); --h: var(--or); }
+  & .personalize__figure > figcaption { grid-column: 1 / -1; grid-row: 3; max-width: none; margin-inline: 0; }
+  @media (min-width: 820px) {
+    /* Couple centré : l'interrupteur est collé à la colonne du téléphone qu'il commande. */
+    & .personalize { grid-template-columns: minmax(0, 46rem) auto; justify-content: center; align-items: center; column-gap: var(--ecart); }
+    & .theme-demo { justify-self: end; }
+    & .theme-demo::after { inset-block-start: calc(50% - 1px); inset-inline-start: 100%; width: var(--ecart); height: 2px; }
+    & .personalize__figure { width: 250px; }
+    & .personalize .personalize__figure .personalize__badge-night, & .personalize .personalize__figure .personalize__badge-day { display: inline-flex; }
+  }
+
+  /* ================= 10. Plus : l'affiche du client d'un côté, l'enseigne or collée au panneau d'offre, le téléchargement dessous ================= */
+  /* Les quatre décalages couplés de la V1 (marges négatives, titre à 57,5 %) sont neutralisés ensemble. */
+  & #plus .section__head { max-width: none; margin: 0 auto 8px; text-align: center; }
+  & .plus { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  & .plus > * { min-width: 0; }
+  & .plus__visual { margin-top: 0; gap: 12px; }
+  /* Affiche : plus large (380 px au plus, 323 figés en V1) mais nettement moins haute. Tout son contenu se règle en cqi
+     sur sa propre largeur : titre sur 2 lignes et badge Google Play entier dans les 12 langues.
+     Aucune propriété animation n'est écrite ici : éclairs, néons baladeurs, étincelles et leurs gardes restent ceux de promo.css. */
+  & .plus__poster, & .plus__poster--live, & .plus__poster:has(.promo-poster) { width: 100%; max-width: 380px; container-type: inline-size; }
+  & .plus__visual .promo-poster {
+    width: 100%; max-width: none; padding: 26px 22px; padding: 7cqi 6cqi; gap: 15px; gap: 4cqi;
+    border: 2px solid rgb(var(--violet-plus));
+    box-shadow: var(--ens-o1) rgba(var(--violet-plus), var(--ens-a1)), var(--ens-o2) rgba(var(--violet-plus), var(--ens-a2));
+  }
+  & .promo-poster__title { font-size: 1.75rem; font-size: min(8.4cqi, 2.5rem); }
+  & .promo-poster__subtitle { max-width: none; font-size: .9375rem; font-size: clamp(14px, 3.9cqi, 17px); }
+  & .promo-phone { width: 190px; width: min(52cqi, 240px); }
+  /* Le foyer des éclairs revient sur le téléphone. */
+  & .promo-bolt, & .promo-spark, & .promo-poster::after { top: 52%; }
+  & .store-badge--play { max-width: 100%; min-height: 44px; padding: 12px 16px; padding: 3.4cqi 4.6cqi; gap: 8px; gap: 2.2cqi; font-size: 15px; font-size: clamp(13px, 4.3cqi, 18px); }
+  & .store-badge--play svg { width: 24px; height: 24px; width: 6.6cqi; height: 6.6cqi; }
+  & .store-badge--ios { font-size: 13px; font-size: clamp(13px, 3.3cqi, 14px); }
+  & .plus__poster-badge .float-badge {
+    padding: 7px 12px; border-radius: 10px; background: var(--fond-ens); border: 2px solid rgb(var(--or)); color: rgb(var(--or));
+    box-shadow: var(--ens-o1) rgba(var(--or), var(--ens-a1)), var(--ens-o2) rgba(var(--or), var(--ens-a2)); font: 600 .875rem/1 var(--ens); letter-spacing: 0;
+  }
+  & .plus__poster-badge .float-badge::after { content: none; }
+  & .plus__free {
+    --p: var(--vert-p); position: relative; padding: 8px 16px; border: var(--pan-b) solid rgba(var(--p), var(--pan-a)); border-radius: 12px;
+    font: 600 1rem/1.25 var(--ens);
+  }
+
+  & .neon-premium {
+    margin-top: 0; padding: 14px; isolation: isolate; backdrop-filter: none; -webkit-backdrop-filter: none;
+    background: linear-gradient(180deg, rgba(var(--p), var(--sur-t)), rgba(var(--p), 0) 220px), var(--caisson); background-clip: border-box;
+    border: 2px solid rgb(var(--p)); border-radius: 18px;
+    box-shadow: var(--ens-o1) rgba(var(--or), calc(var(--ens-a1) * .7)), var(--ens-o2) rgba(var(--or), calc(var(--ens-a2) * .7));
+  }
+  & .neon-premium::before { content: none; }
+  & .neon-premium__badge { justify-self: start; margin-bottom: 0; padding: 5px 12px; border-radius: 9px; border-color: rgba(var(--p), .65); background: rgba(var(--p), .14); color: rgb(var(--p)); font: 600 .875rem/1.25 var(--ens); letter-spacing: 0; }
+  & .neon-premium > .t-body { margin-top: 8px !important; }   /* margin-top en style inline */
+  & .plus__benefits { margin-block: 10px 0; gap: 10px; }
+  & .benefit__icon { background: rgba(var(--p), .14); border: 1px solid rgba(var(--p), .4); }
+  & .benefit__label { font: 600 1.125rem/1.25 var(--ens); }
+  & .benefit__desc { max-width: 64ch; font-size: .9375rem; }
+  /* Les 25 px d'air demandés par le client au-dessus des plans sont gardés. */
+  & .plans { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-block: 37px 12px; }
+  /* Même épaisseur de cadre dans les deux états : aucun saut quand le cadre or passe d'un plan à l'autre toutes les 5 s. */
+  & .plan, & .plan.is-selected {
+    padding: 16px 10px 12px; border: 2px solid rgba(var(--p), .3); border-radius: 14px; background: rgba(var(--p), .05); background-clip: border-box;
+    box-shadow: none; transform: none; transition: border-color 300ms ease-out, box-shadow 300ms ease-out;
+  }
+  & .plan.is-selected { border-color: rgb(var(--p)); background: rgba(var(--p), .1); box-shadow: var(--sur-o) rgba(var(--p), calc(var(--sur-a) * 1.3)); }
+  & .plan.is-selected::before { content: none; }
+  /* « Économisez 16% » reste visible, seulement éteint. */
+  & .plan:not(.is-selected) .plan__badge { display: block; opacity: .55; }
+  & .plan__badge { padding: 4px 10px; border-radius: 8px; font: 600 .8125rem/1.2 var(--ens); letter-spacing: 0; text-transform: none; transition: opacity 300ms ease-out; }
+  & .plan__name { font: 600 .9375rem/1.2 var(--ens); letter-spacing: 0; text-transform: none; }
+  & .plan.is-selected .plan__name { color: rgb(var(--p)); }
+  & .plan__price { font: 800 clamp(1.75rem, 1.5rem + 1vw, 2.25rem)/1 var(--ens); }
+  & .plan.is-selected .plan__price { color: rgb(var(--p)); }
+  & .plan__price small { display: block; margin-top: 4px; font: 600 .875rem/1.2 var(--ens); white-space: nowrap; }   /* l'unité ne se coupe jamais en deux */
+  & .plus__subscribe-info { margin-top: 10px; font-size: .875rem; line-height: 1.5; }
+  & .neon-premium .microcopy { margin-top: 8px; }
+
+  & .download-inline { margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(var(--p), .35); }
+  & .download-inline .download-card__icon { width: 36px; height: 36px; }
+  & .download-inline .download-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  /* Cartes jumelles : même taille, inclinaisons en miroir, même réaction au survol et au focus. */
+  & .download-grid > .download-card {
+    padding: 12px 10px; gap: 6px; border: 2px solid rgb(var(--p)); border-radius: 14px;
+    transform: none; rotate: calc(var(--r) * var(--sens)); backdrop-filter: none; -webkit-backdrop-filter: none;
+    transition: rotate 160ms ease-out, translate 160ms ease-out;
+  }
+  & .download-grid > .download-card:first-child { --p: var(--violet-p); --r: -.8deg; }
+  & .download-grid > .download-card:last-child  { --p: var(--cyan-p);   --r: .8deg; }
+  & .download-grid > .download-card:hover, & .download-grid > .download-card:focus-visible { transform: none; rotate: 0deg; translate: 0 -6px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  & .download-card__icon { color: rgb(var(--p)); }
+  & .download-inline .download-card__title { font: 600 1.125rem/1.2 var(--ens); }
+  & .download-inline .download-card .btn { min-height: 40px; padding: 8px 12px; font-size: .875rem; line-height: 1.2; white-space: normal; text-align: center; }
+  /* Windows reste secondaire : bouton en contour. */
+  & .download-card:last-child .btn--neon { background: rgba(var(--cyan-p), .07); color: var(--text-primary); border-color: rgb(var(--cyan-p)); box-shadow: 0 0 10px rgba(var(--cyan-p), .35); }
+  & .download-card:last-child .btn--neon::after { content: none; }
+  & .download-card__req { margin-top: 0; font-size: .8125rem; }
+  & .download-smartscreen { max-width: 64ch; }
+  @media (max-width: 339px) { & .download-inline .download-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (min-width: 700px) { & .neon-premium { padding: 16px 20px; } }
+  @media (min-width: 820px) {
+    & #plus > .container { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 760px); justify-content: center; column-gap: clamp(28px, 4vw, 56px); row-gap: 0; align-items: start; }
+    & .plus { display: contents; }
+    & .plus__visual { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+    & #plus .section__head { grid-column: 2; grid-row: 1; justify-self: center; }
+    & .neon-premium { grid-column: 2; grid-row: 2; }
+  }
+  @media (min-width: 820px) and (max-width: 1199px) {
+    /* Colonne de l'offre étroite, donc bien plus haute que l'affiche : l'affiche part du haut et accompagne la lecture
+       (si l'écran est assez haut pour la montrer entière) au lieu de flotter au milieu d'un vide. */
+    & body { overflow-x: clip; }   /* le overflow-x: hidden de la V1 sur body empêche position: sticky de coller */
+    & .plus__visual { align-self: start; }
+    @media (min-height: 900px) { & .plus__visual { position: sticky; top: 76px; } }
+  }
+  @media (min-width: 1200px) {
+    /* Affiche et offre de hauteurs comparables (le client a fait corriger ce déséquilibre) : bénéfices à gauche, plans à droite. */
+    & #plus > .container { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); }
+    & .neon-premium { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+    & .neon-premium > * { grid-column: 1 / -1; }
+    & .plus__benefits { grid-column: 1; grid-row: 3 / span 3; }
+    & .plans { grid-column: 2; grid-row: 3; margin-block: 18px 10px; }
+    & .plus__subscribe-info { grid-column: 2; grid-row: 4; margin-top: 0; }
+    & .neon-premium > .microcopy { grid-column: 2; grid-row: 5; }
+    & .download-inline { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+    & .download-inline .download-grid { grid-column: 1 / -1; }
+    & .download-inline > .microcopy { max-width: none; margin: 10px 0 0; text-align: start; }
+  }
+
+  /* ================= 11. Pied de page : un tube aux quatre couleurs (l'or reste à Plus) ferme la rue ================= */
+  & .site-footer { position: relative; margin-top: 16px; padding-block: 24px 14px; border-top: 0; background: rgba(7, 9, 18, .55); }
+  & .site-footer::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+    background: linear-gradient(calc(90deg * var(--sens)), #8A2BE2, #00E5FF, #FF2D95, #39FF14);
+    box-shadow: 0 0 12px rgba(var(--cyan), .6), 0 0 26px rgba(var(--magenta), .35);
+  }
+  & .site-footer__top { gap: 16px; }
+  & .site-footer__col h4 { margin-bottom: 6px; font: 600 .875rem/1.2 var(--ens); letter-spacing: 0; text-transform: none; }
+  & .site-footer__col ul { gap: 0; }
+  & .site-footer__col a { display: inline-flex; align-items: center; min-height: 44px; }
+  & .site-footer__bottom { margin-top: 16px; }
+  @media (max-width: 759px) {
+    & .site-footer__top { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; }
+    & .site-footer__col:last-child { grid-column: 1 / -1; }
+    & .site-footer__col ul { flex-direction: row; flex-wrap: wrap; gap: 0 20px; }
+    & .site-footer .lang-menu { inset-inline: auto 0; }
+  }
+
+  /* ================= 12. Thème clair : de jour, les enseignes restent des caissons sombres allumés ; ce qui se lit devient clair ================= */
+  &[data-theme="light"] {
+    & .gbg__particle { opacity: .9; }   /* sur le fond clair, les sprites gardent leurs contours sombres */
+    & .gbg__grid { opacity: .35; }
+    --caisson: #FDFCFF;
+    --bg: #F2EFFA;
+    --violet-p: 106, 17, 203;  --cyan-p: 0, 121, 140;  --magenta-p: 194, 24, 91;  --vert-p: 46, 125, 50;  --or-p: 138, 109, 0;
+    --violet-n: 106, 17, 203;
+    --focus: 106, 17, 203;
+    --text-secondary: #3D4458;
+    --accent: #6A11CB;
+    --accent-rgb: 106, 17, 203;
+    --halo-a: rgba(106, 17, 203, .2);
+    --halo-b: rgba(0, 121, 140, .18);
+    --halo-c: rgba(194, 24, 91, .12);
+    --ens-o1: 0 0 0 4px;       --ens-a1: .16;
+    --ens-o2: 0 8px 26px 0;    --ens-a2: .34;
+    --sur-o: 0 6px 22px 0;     --sur-a: .22;    --sur-t: .07;
+    --pan-b: 2px;              --pan-a: 1;
+    --na1: .18;                --na2: .13;
+
+    & .gbg { background: linear-gradient(180deg, #F2EFFA, #ECF6FA); }
+    & #community, & #plus { --na1: .16; }
+    & .site-header.is-scrolled { background: rgba(255, 255, 255, .92); }
+    & :is(.site-nav__link, .drawer__link)[href="#download"], & .btn--neon { background: #6A11CB; border-color: #6A11CB; }
+    & :is(.site-nav__link, .drawer__link)[href="#download"] { box-shadow: 0 6px 18px rgba(106, 17, 203, .35); }
+    & .btn--neon:hover, & .btn--neon:focus-visible { background: #6A11CB; }
+    & .btn--neon::after, & .btn--neon:hover::after, & .btn--neon:focus-visible::after { box-shadow: 0 0 0 4px rgba(106, 17, 203, .18), 0 8px 24px rgba(106, 17, 203, .45); }
+    & .btn--ghost, & .download-card:last-child .btn--neon { background: #fff; color: #00798C; box-shadow: 0 4px 14px rgba(0, 121, 140, .2); }
+    & .btn--ghost:hover, & .btn--ghost:focus-visible { background: #E9F8FA; box-shadow: 0 6px 18px rgba(0, 121, 140, .32); }
+    & .site-footer { background: rgba(255, 255, 255, .6); }
+    & .stat__num { text-shadow: none; }
+    /* Affiche : ses règles claires de promo.css restent actives ; seul le cadre change. */
+    & .plus__visual .promo-poster { border-color: #6A11CB; box-shadow: 0 0 0 4px rgba(106, 17, 203, .14), 0 8px 26px rgba(106, 17, 203, .3); }
+    & .neon-premium { box-shadow: 0 0 0 4px rgba(138, 109, 0, .12), 0 8px 26px rgba(138, 109, 0, .24); }
+    & .overlay-demo__hint { color: #EAF0FF; }
+  }
+
+  /* ================= 13. Arabe : la grille se retourne seule, les inclinaisons se mettent en miroir ================= */
+  &[dir="rtl"] {
+    --sens: -1;
+    & :is(.hero__title, .section__title) { letter-spacing: 0; line-height: 1.35; }
+    & .hero__eyebrow > span:first-child { display: inline-block; transform: scaleX(-1); }
+  }
+
+  /* ================= 14. Appareils modestes ================= */
+  &[data-power="low"] {
+    --ens-a2: 0;   /* une seule couche de lueur */
+    & .gbg__halo { animation: none; will-change: auto; opacity: .55; }
+    & .gbg__particle { display: none; }   /* pas de sprites en pixel art sur un appareil modeste (le sol reste) */
+    & :is(.section__title, .hero__title > span) { text-shadow: 0 0 10px rgba(var(--h), .8); }
+  }
+
+  /* ================= 15. Mouvement ================= */
+  /* L'allumage part de l'attribut dir, que i18n.js pose à l'instant où les textes de la bonne langue sont en place
+     (les conteneurs dissous du héros ne reçoivent jamais .is-revealed). État de base = allumé : sans dir au bout de 4 s,
+     l'animation de veille se termine et tout s'allume quand même. */
+  @media (prefers-reduced-motion: no-preference) {
+    &:not([dir], [data-power="low"]) :is(.hero__title > span, .hero__marque, .hero__badge, .hero__halo),
+    &:not([dir], [data-power="low"]) .hero__title::after,
+    &:not([dir], [data-power="low"]) .hero__ctas .btn--neon::after { animation: va-veille 400ms ease-out 4s backwards; }
+    &[dir]:not([data-power="low"]) :is(.hero__title > span:first-of-type, .hero__marque) { animation: va-monte 350ms ease-out backwards; }
+    &[dir]:not([data-power="low"]) .hero__title > span:not(:first-of-type) { animation: va-monte 500ms ease-out 150ms backwards; }
+    &[dir]:not([data-power="low"]) .hero__title::after { animation: va-cadre 450ms linear 550ms backwards; }
+    &[dir]:not([data-power="low"]) .hero__visual > .hero__halo { animation: va-mat 350ms ease-out 800ms backwards; }
+    &[dir]:not([data-power="low"]) .hero__badge--new  { animation: va-monte 260ms ease-out 850ms backwards; }
+    &[dir]:not([data-power="low"]) .hero__badge--free { animation: va-monte 260ms ease-out 960ms backwards; }
+    &[dir]:not([data-power="low"]) .hero__badge--lang { animation: va-monte 260ms ease-out 1070ms backwards; }
+    &[dir]:not([data-power="low"]) .hero__ctas .btn--neon::after { animation: va-halo 280ms ease-out 1050ms backwards; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & .gbg__halo { animation: none; }
+    & .download-grid > .download-card:hover, & .download-grid > .download-card:focus-visible { translate: none; }
+  }
+}

@@ -351,6 +351,7 @@ html[dir="rtl"] .drawer.is-open { transform: translateX(0); }
   color: var(--accent);
 }
 .hero__title { margin-top: var(--space-lg); }
+.hero__marque { display: none; }   /* le nom en enseigne : seule la version A+ l'affiche */
 .hero__subtitle {
   margin-top: var(--space-lg);
   max-width: 36ch;
@@ -389,6 +390,10 @@ html[dir="rtl"] .drawer.is-open { transform: translateX(0); }
   font-weight: var(--fw-bold);
 }
 .trust__item strong { color: var(--text-primary); }
+/* Chiffres signés (« +120 », « 9 000+ ») : écrits de gauche à droite dans toutes
+   les langues, sinon l'arabe les affichait « 120+ » et « +000 9 ». */
+.trust__item strong,
+.stat__num { direction: ltr; unicode-bidi: isolate; }
 .trust__stars { color: var(--plus-gold); letter-spacing: 1px; }
 
 /* Hero visual : mockup téléphone flottant + halo */
@@ -960,7 +965,7 @@ html[dir="rtl"] .overlay-demo__handle-icon { transform: scaleX(-1); }
   bottom: 14px;
   inset-inline-end: 14px;
   width: min(52%, 360px);
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 940 / 612; /* ratio de la fenêtre du lecteur, recadrée dans la capture (décembre 2026) : plus de rognage */
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1.5px solid var(--neon-violet);

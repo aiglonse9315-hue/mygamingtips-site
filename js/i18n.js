@@ -31,6 +31,7 @@
 
   var cache = {};
   var currentLang = DEFAULT_LANG;
+  var requestedLang = DEFAULT_LANG;
   var currentDict = {};
 
   /* ---------- Détection ---------- */
@@ -214,7 +215,11 @@
   /* ---------- API publique ---------- */
   function setLang(code) {
     if (SUPPORTED_CODES.indexOf(code) === -1) code = DEFAULT_LANG;
+    requestedLang = code;
     return loadLocale(code).then(function (dict) {
+      // Deux changements rapprochés : seule la dernière langue DEMANDÉE
+      // s'applique, pas la dernière locale arrivée du réseau.
+      if (code !== requestedLang) return;
       currentLang = code;
       currentDict = dict;
       try { localStorage.setItem(STORAGE_KEY, code); } catch (e) {}

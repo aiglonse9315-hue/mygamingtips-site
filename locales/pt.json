@@ -5,7 +5,7 @@
     "htmlLang": "pt"
   },
   "seo": {
-    "title": "MyGamingTips — Seus melhores conteúdos de games, organizados e verificados.",
+    "title": "MyGamingTips: Seus melhores conteúdos de games, organizados e verificados.",
     "description": "MyGamingTips reúne vídeos, guias e links de games úteis, organizados por jogo e validados pela comunidade. Grátis, sem anúncios. Celular + Windows."
   },
   "nav": {
@@ -45,7 +45,7 @@
     "f3_title": "Favoritos e playlists",
     "f3_desc": "Encontre seu conteúdo em um toque, organize, classifique do seu jeito, em várias sessões.",
     "f4_title": "Modo dia e noite",
-    "f4_desc": "O arcade vivo à noite, o refúgio legível de dia. O tema segue seu estilo, não o contrário.",
+    "f4_desc": "O arcade vivo à noite, o guia legível também de dia. O tema segue seu estilo, não o contrário.",
     "f5_title": "12 idiomas",
     "f5_desc": "Encontre conteúdo no seu idioma. E se ainda não existir nada, o inglês sempre te cobre.",
     "f6_title": "Início instantâneo",
@@ -84,7 +84,7 @@
     "b2": "Zero anúncios, zero interrupções",
     "b3": "Todo seu conteúdo sincronizado com o celular",
     "demo_hint": "Clique para iniciar o vídeo overlay",
-    "demo_active": "Vídeo overlay ativo — sem anúncios",
+    "demo_active": "Vídeo overlay ativo, sem anúncios",
     "demo_idle": "Vídeo oculto",
     "demo_show": "Mostrar vídeo",
     "demo_hide": "Ocultar vídeo",
@@ -104,22 +104,22 @@
   "community": {
     "eyebrow": "A comunidade",
     "title": "Proposto por enquanto por uma IA, em breve por você.",
-    "intro": "Hoje, o conteúdo é proposto por um algoritmo que em seguida é verificado por um LLM para garantir qualidade. Tudo é revisado por um humano antes da validação final. Hoje, esse algoritmo super ativo já propôs mais de 9.000 conteúdos. Amanhã, a comunidade assumirá o papel.",
+    "intro": "Hoje, o conteúdo é proposto por um algoritmo que em seguida é verificado por um LLM para garantir qualidade. Tudo é revisado por um humano antes da validação final. Hoje, esse algoritmo super ativo já propôs mais de 20.000 conteúdos. Amanhã, a comunidade assumirá o papel.",
     "month_badge": "IA contribuidora",
-    "month_desc": "Por enquanto, uma <strong>IA super ativa</strong> alimenta o banco de dados — <strong>mais de 9.000 conteúdos</strong> já validados. Mas o app é feito para <strong>viver pela e para a sua comunidade</strong>: com o tempo, serão as pessoas jogadoras que vão contribuir e manter cada jogo vivo.",
+    "month_desc": "Por enquanto, uma <strong>IA super ativa</strong> alimenta o banco de dados, <strong>mais de 20.000 conteúdos</strong> já validados. Mas o app é feito para <strong>viver pela e para a sua comunidade</strong>: com o tempo, serão as pessoas jogadoras que vão contribuir e manter cada jogo vivo.",
     "contrib_eyebrow": "Contribua você também",
-    "contrib_desc": "Compartilhe suas melhores descobertas diretamente do seu app favorito pela função <strong>Compartilhar</strong> para o MyGamingTips. Todo mês, os <strong>3 principais contribuidores</strong> recebem uma <strong>assinatura Premium de um mês</strong> — o ranking é zerado todo mês para que todos tenham a chance.",
+    "contrib_desc": "Compartilhe suas melhores descobertas diretamente do seu app favorito pela função <strong>Compartilhar</strong> para o MyGamingTips. Todo mês, os <strong>3 principais contribuidores</strong> recebem uma <strong>assinatura Premium de um mês</strong>, o ranking é zerado todo mês para que todos tenham a chance.",
     "stat_contents": "Conteúdos validados",
     "stat_community": "Viver pela sua comunidade"
   },
   "personalize": {
     "eyebrow": "Personalização",
-    "title": "O arcade vivo à noite. O refúgio legível de dia.",
+    "title": "O arcade vivo à noite. O guia legível também de dia.",
     "intro": "Alterne o tema do site ao vivo. É exatamente isso que o app faz: um modo noite vibrante onde o neon faz sentido, e um modo dia legível no sol forte.",
     "toggle_dark": "Noite",
     "toggle_light": "Dia",
     "toggle_label": "Alterne o tema ao vivo",
-    "caption": "O arcade vivo à noite, o refúgio legível de dia. É o seu estilo.",
+    "caption": "O arcade vivo à noite, o guia legível também de dia. É o seu estilo.",
     "day_label": "Dia",
     "night_label": "Noite"
   },
@@ -145,7 +145,7 @@
     "microcopy": "Cancele quando quiser. Sem compromisso.",
     "cta": "Mudar para Plus",
     "badge": "Plus",
-    "subscribe_info": "A assinatura é feita <strong>através do Google Play no aplicativo móvel</strong>. Ela também <strong>dá acesso ao aplicativo do Windows</strong> — o aplicativo do Windows não pode ser usado sozinho sem assinatura."
+    "subscribe_info": "A assinatura é feita <strong>através do Google Play no aplicativo móvel</strong>. Ela também <strong>dá acesso ao aplicativo do Windows</strong>, o aplicativo do Windows não pode ser usado sozinho sem assinatura."
   },
   "promo": {
     "title_1": "TODOS OS GUIAS",
@@ -153,7 +153,7 @@
     "subtitle": "Seus vídeos de dicas e links para todos os seus jogos favoritos e mais.",
     "store_play": "DISPONÍVEL NO Google Play",
     "store_ios": "EM BREVE NO iOS",
-    "alt": "Captura de tela do aplicativo MyGamingTips — seus guias de jogos organizados e verificados."
+    "alt": "Captura de tela do aplicativo MyGamingTips, seus guias de jogos organizados e verificados."
   },
   "download": {
     "eyebrow": "Baixar",
@@ -164,8 +164,8 @@
     "windows_title": "No Windows",
     "windows_btn": "Baixar grátis",
     "windows_req": "Windows 10 ou superior · 150 MB de espaço",
-    "microcopy": "Sem anúncios com conta Plus. Nenhuma conta necessária — apenas sua conta Google é usada para autenticá-lo. Sem coleta excessiva de dados.",
-    "smartscreen": "O Windows mostra «Editor desconhecido» na primeira execução? É normal: o aplicativo ainda não é assinado com um certificado pago. Clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong> — ele é 100% seguro."
+    "microcopy": "Sem anúncios com conta Plus. Nenhuma conta necessária, apenas sua conta Google é usada para autenticá-lo. Sem coleta excessiva de dados.",
+    "smartscreen": "O Windows mostra «Editor desconhecido» na primeira execução? É normal: o aplicativo ainda não é assinado com um certificado pago. Clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>, ele é 100% seguro."
   },
   "footer": {
     "about": "Sobre",

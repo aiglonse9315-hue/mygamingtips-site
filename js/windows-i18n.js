@@ -26,9 +26,8 @@
 
   // Cache des images déjà préchargées (URL -> true si chargée OK).
   var preloaded = {};
-  // État courant par catégorie : { "home": "fr", "mygames": "en", ... }
-  // évite de recharger la même langue plusieurs fois pour la même catégorie.
-  var currentByCategory = {};
+  // Dernière langue demandée : un préchargement périmé est ignoré.
+  var wanted = null;
 
   function normalizeLang(langLower) {
     var code = String(langLower || "").toLowerCase();
@@ -73,9 +72,9 @@
      flash : opacity -> 0, src, opacity -> 1 (transition CSS gère
      le crossfade). Comme on précharge en amont, l'image est déjà
      dans le cache -> instantané. */
-  function setScreen(img, url, category, langLower) {
-    if (currentByCategory[category] === langLower && img.src.indexOf(url) !== -1) {
-      return; // déjà affiché pour cette catégorie
+  function setScreen(img, url, category) {
+    if (img.src.indexOf(url) !== -1) {
+      return; // déjà affiché
     }
 
     function swap() {
@@ -90,7 +89,6 @@
         };
         img.src = url;
         img.style.opacity = "1";
-        currentByCategory[category] = langLower;
       });
     }
 
@@ -101,6 +99,7 @@
      langue donnée. */
   function updateAllScreens(langLower) {
     var code = normalizeLang(langLower);
+    wanted = code;
     var imgs = document.querySelectorAll("[data-windows-screen]");
     // NodeList -> Array pour compatibilité large (forEach existe
     // sur NodeList modern, mais on reste défensif).
@@ -110,7 +109,7 @@
       var url = buildPath(category, code);
       var fallbackUrl = buildFallbackPath(category);
       preload(url, fallbackUrl).then(function (finalUrl) {
-        setScreen(img, finalUrl, category, code);
+        if (code === wanted) setScreen(img, finalUrl, category);
       });
     });
   }
@@ -121,19 +120,10 @@
     if (lang) updateAllScreens(lang);
   });
 
-  /* Boot : au chargement, on aligne les screenshots sur la langue
-     courante. On lit via MGTi18n.current() si disponible, sinon FR. */
-  function boot() {
-    var lang = (window.MGTi18n && window.MGTi18n.current && window.MGTi18n.current())
-      || "fr";
-    updateAllScreens(lang);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  /* Pas d'alignement au chargement : i18n.js émet toujours "mgt:langchange"
+     une fois la langue réelle connue. L'ancien boot lisait MGTi18n.current()
+     trop tôt ("en" par défaut) : il téléchargeait le jeu anglais pour tout le
+     monde et pouvait laisser des captures anglaises sur une page française. */
 
   // API exposée (utile pour debug / tests manuels)
   window.MGTwindows = { update: updateAllScreens };

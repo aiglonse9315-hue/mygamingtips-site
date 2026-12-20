@@ -5,7 +5,7 @@
     "htmlLang": "de"
   },
   "seo": {
-    "title": "MyGamingTips — Dein bester Gaming-Inhalt, sortiert und geprüft.",
+    "title": "MyGamingTips: Dein bester Gaming-Inhalt, sortiert und geprüft.",
     "description": "MyGamingTips bündelt nützliche Gaming-Videos, Guides und Links, geordnet nach Spiel und von der Community geprüft. Kostenlos, werbefrei. Mobil + Windows."
   },
   "nav": {
@@ -45,7 +45,7 @@
     "f3_title": "Favoriten & Playlists",
     "f3_desc": "Finde deinen Inhalt mit einem Tippen, sortiere, organisiere auf deine Weise, über mehrere Sitzungen.",
     "f4_title": "Tag- und Nachtmodus",
-    "f4_desc": "Der lebendige Arcade bei Nacht, der lesbare Rückzug am Tag. Das Theme folgt deinem Stil, nicht umgekehrt.",
+    "f4_desc": "Der lebendige Arcade bei Nacht, der lesbare Guide auch am Tag. Das Theme folgt deinem Stil, nicht umgekehrt.",
     "f5_title": "12 Sprachen",
     "f5_desc": "Finde Inhalt in deiner Sprache. Und wenn noch nichts existiert, deckt dich Englisch immer ab.",
     "f6_title": "Sofortiger Start",
@@ -84,7 +84,7 @@
     "b2": "Null Werbung, null Unterbrechungen",
     "b3": "All dein Inhalt mit Mobile synchronisiert",
     "demo_hint": "Klick, um das Overlay-Video zu starten",
-    "demo_active": "Overlay-Video aktiv — keine Werbung",
+    "demo_active": "Overlay-Video aktiv, keine Werbung",
     "demo_idle": "Video ausgeblendet",
     "demo_show": "Video anzeigen",
     "demo_hide": "Video ausblenden",
@@ -104,36 +104,36 @@
   "community": {
     "eyebrow": "Die Community",
     "title": "Vorerst von einer KI vorgeschlagen, bald von euch.",
-    "intro": "Heute wird Inhalt von einem Algorithmus vorgeschlagen, der anschließend von einem LLM geprüft wird, um Qualität sicherzustellen. Alles wird vor der finalen Freigabe von einem Menschen geprüft. Heute hat dieser superaktive Algorithmus bereits über 9.000 Beiträge vorgeschlagen. Morgen wird die Community übernehmen.",
+    "intro": "Heute wird Inhalt von einem Algorithmus vorgeschlagen, der anschließend von einem LLM geprüft wird, um Qualität sicherzustellen. Alles wird vor der finalen Freigabe von einem Menschen geprüft. Heute hat dieser superaktive Algorithmus bereits über 20.000 Beiträge vorgeschlagen. Morgen wird die Community übernehmen.",
     "month_badge": "KI-Mitwirkender",
-    "month_desc": "Aktuell speist eine <strong>superaktive KI</strong> die Datenbank — <strong>über 9.000 Inhalte</strong> bereits geprüft. Doch die App soll <strong>von und für ihre Community leben</strong>: langfristig sind es die Spielerinnen und Spieler, die beitragen und jedes Spiel am Leben halten.",
+    "month_desc": "Aktuell speist eine <strong>superaktive KI</strong> die Datenbank, <strong>über 20.000 Inhalte</strong> bereits geprüft. Doch die App soll <strong>von und für ihre Community leben</strong>: langfristig sind es die Spielerinnen und Spieler, die beitragen und jedes Spiel am Leben halten.",
     "contrib_eyebrow": "Tragen auch Sie bei",
-    "contrib_desc": "Teilen Sie Ihre besten Funde direkt aus Ihrer Lieblings-App über die <strong>Teilen</strong>-Funktion an MyGamingTips. Jeden Monat erhalten die <strong>Top 3 Mitwirkenden</strong> ein <strong>einmonatiges Premium-Abo</strong> — die Rangliste wird monatlich zurückgesetzt, damit jeder die Chance hat.",
+    "contrib_desc": "Teilen Sie Ihre besten Funde direkt aus Ihrer Lieblings-App über die <strong>Teilen</strong>-Funktion an MyGamingTips. Jeden Monat erhalten die <strong>Top 3 Mitwirkenden</strong> ein <strong>einmonatiges Premium-Abo</strong>, die Rangliste wird monatlich zurückgesetzt, damit jeder die Chance hat.",
     "stat_contents": "Validierte Inhalte",
     "stat_community": "Von der Community leben"
   },
   "personalize": {
     "eyebrow": "Personalisierung",
-    "title": "Der lebendige Arcade bei Nacht. Der lesbare Rückzug am Tag.",
+    "title": "Der lebendige Arcade bei Nacht. Der lesbare Guide auch am Tag.",
     "intro": "Schalte das Theme der Seite live um. Genau das macht die App: ein lebendiger Nachtmodus, in dem Neon Sinn ergibt, und ein lesbarer Tagmodus in voller Sonne.",
     "toggle_dark": "Nacht",
     "toggle_light": "Tag",
     "toggle_label": "Theme live umschalten",
-    "caption": "Nachts die lebendige Arcade, tagsüber die lesbare Ruhe. Das ist dein Stil.",
+    "caption": "Nachts die lebendige Arcade, auch tagsüber der lesbare Guide. Das ist dein Stil.",
     "day_label": "Tag",
     "night_label": "Nacht"
   },
   "plus": {
     "eyebrow": "MyGamingTips Plus",
     "title": "Wechsle zu MyGamingTips Plus",
-    "subtitle": "Die App ist kostenlos – <strong class=\"plus-gold\">Plus-Mitglieder</strong> erhalten Zugriff auf:",
+    "subtitle": "Die App ist kostenlos, <strong class=\"plus-gold\">Plus-Mitglieder</strong> erhalten Zugriff auf:",
     "free_badge": "Die App ist 100% kostenlos",
     "b1_label": "My Playlist",
     "b1_desc": "Organisiere, sortiere und finde all deinen Inhalt ohne Suche (das einzige Plus vorbehaltene Menü).",
     "b2_label": "3 exklusive Hintergründe",
     "b2_desc": "Passe die App mit 3 Premium-Wallpapers an.",
     "b3_label": "Dedizierte Windows-App",
-    "b3_desc": "Greife auf deinem Windows-PC auf alle Inhalte zu, synchronisiert mit deinem Smartphone — dazu ein Notizbuch mit Screenshot-Funktion, damit du bei deinen Gaming-Sessions keinen Hinweis mehr vergisst. Die App fügt sich perfekt in Fenstermodus-Spiele ein und lässt sich bei mehreren Monitoren auf dem Bildschirm deiner Wahl platzieren.",
+    "b3_desc": "Greife auf deinem Windows-PC auf alle Inhalte zu, synchronisiert mit deinem Smartphone, dazu ein Notizbuch mit Screenshot-Funktion, damit du bei deinen Gaming-Sessions keinen Hinweis mehr vergisst. Die App fügt sich perfekt in Fenstermodus-Spiele ein und lässt sich bei mehreren Monitoren auf dem Bildschirm deiner Wahl platzieren.",
     "plan_monthly_name": "Monatlich",
     "plan_monthly_price": "1,99 €",
     "plan_monthly_unit": "/ Monat",
@@ -145,7 +145,7 @@
     "microcopy": "Jederzeit kündbar. Keine Bindung.",
     "cta": "Zu Plus wechseln",
     "badge": "Plus",
-    "subscribe_info": "Das Abonnement läuft <strong>über Google Play in der mobilen App</strong>. Es gewährt zudem <strong>Zugriff auf die Windows-App</strong> – die Windows-App allein ist ohne Abonnement nicht nutzbar."
+    "subscribe_info": "Das Abonnement läuft <strong>über Google Play in der mobilen App</strong>. Es gewährt zudem <strong>Zugriff auf die Windows-App</strong>, die Windows-App allein ist ohne Abonnement nicht nutzbar."
   },
   "promo": {
     "title_1": "ALLE DEINE GUIDES",
@@ -153,7 +153,7 @@
     "subtitle": "Deine Tipps-Videos und Links für all deine Lieblingsspiele und mehr.",
     "store_play": "VERFÜGBAR AUF Google Play",
     "store_ios": "BALD AUF iOS",
-    "alt": "Screenshot der MyGamingTips-App — deine Gaming-Guides, sortiert und geprüft."
+    "alt": "Screenshot der MyGamingTips-App, deine Gaming-Guides, sortiert und geprüft."
   },
   "download": {
     "eyebrow": "Download",
@@ -164,8 +164,8 @@
     "windows_title": "Auf Windows",
     "windows_btn": "Kostenlos herunterladen",
     "windows_req": "Windows 10 oder höher · 150 MB Speicher",
-    "microcopy": "Keine Werbung mit Plus-Konto. Kein Konto erforderlich — nur dein Google-Konto dient der Anmeldung. Keine übermäßige Datensammlung.",
-    "smartscreen": "Zeigt Windows beim ersten Start „Unbekannter Herausgeber“ an? Das ist normal: Die App ist noch nicht mit einem kostenpflichtigen Zertifikat signiert. Klicken Sie auf <strong>Weitere Informationen</strong> und dann auf <strong>Trotzdem ausführen</strong> — sie ist 100 % sicher."
+    "microcopy": "Keine Werbung mit Plus-Konto. Kein Konto erforderlich, nur dein Google-Konto dient der Anmeldung. Keine übermäßige Datensammlung.",
+    "smartscreen": "Zeigt Windows beim ersten Start „Unbekannter Herausgeber“ an? Das ist normal: Die App ist noch nicht mit einem kostenpflichtigen Zertifikat signiert. Klicken Sie auf <strong>Weitere Informationen</strong> und dann auf <strong>Trotzdem ausführen</strong>, sie ist 100 % sicher."
   },
   "footer": {
     "about": "Über",

@@ -5,7 +5,7 @@
     "htmlLang": "es"
   },
   "seo": {
-    "title": "MyGamingTips — Tu mejor contenido gaming, ordenado y verificado.",
+    "title": "MyGamingTips: Tu mejor contenido gaming, ordenado y verificado.",
     "description": "MyGamingTips reúne vídeos, guías y enlaces gaming útiles, organizados por juego y verificados por la comunidad. Gratis, sin anuncios. Móvil + Windows."
   },
   "nav": {
@@ -45,7 +45,7 @@
     "f3_title": "Favoritos y playlists",
     "f3_desc": "Encuentra tu contenido en un toque, ordénalo, organízalo a tu manera, en varias sesiones.",
     "f4_title": "Modo día y noche",
-    "f4_desc": "El arcade viviente de noche, el refugio legible de día. El tema sigue tu estilo, no al revés.",
+    "f4_desc": "El arcade viviente de noche, la guía legible también de día. El tema sigue tu estilo, no al revés.",
     "f5_title": "12 idiomas",
     "f5_desc": "Encuentra contenido en tu idioma. Y si aún no existe nada, el inglés siempre te cubre.",
     "f6_title": "Inicio instantáneo",
@@ -84,7 +84,7 @@
     "b2": "Cero anuncios, cero interrupciones",
     "b3": "Todo tu contenido sincronizado con el móvil",
     "demo_hint": "Haz clic para lanzar el vídeo overlay",
-    "demo_active": "Vídeo overlay activo — sin anuncios",
+    "demo_active": "Vídeo overlay activo, sin anuncios",
     "demo_idle": "Vídeo oculto",
     "demo_show": "Mostrar vídeo",
     "demo_hide": "Ocultar vídeo",
@@ -104,22 +104,22 @@
   "community": {
     "eyebrow": "La comunidad",
     "title": "Propuesto por ahora por una IA, pronto por ti.",
-    "intro": "Hoy, el contenido es propuesto por un algoritmo que luego es verificado por un LLM para asegurar contenidos de calidad. Todo es revisado por un humano antes de la validación final. Hoy, este algoritmo súper activo ya ha propuesto más de 9.000 contenidos. Mañana, la comunidad tomará el relevo.",
+    "intro": "Hoy, el contenido es propuesto por un algoritmo que luego es verificado por un LLM para asegurar contenidos de calidad. Todo es revisado por un humano antes de la validación final. Hoy, este algoritmo súper activo ya ha propuesto más de 20.000 contenidos. Mañana, la comunidad tomará el relevo.",
     "month_badge": "IA colaboradora",
-    "month_desc": "Por ahora, una <strong>IA súper activa</strong> alimenta la base de datos — <strong>más de 9.000 contenidos</strong> ya validados. Pero la app está diseñada para <strong>vivir por y para su comunidad</strong>: con el tiempo, serán las personas jugadoras quienes contribuyan y mantengan vivo cada juego.",
+    "month_desc": "Por ahora, una <strong>IA súper activa</strong> alimenta la base de datos, <strong>más de 20.000 contenidos</strong> ya validados. Pero la app está diseñada para <strong>vivir por y para su comunidad</strong>: con el tiempo, serán las personas jugadoras quienes contribuyan y mantengan vivo cada juego.",
     "contrib_eyebrow": "Contribuye tú también",
-    "contrib_desc": "Comparte tus mejores hallazgos directamente desde tu aplicación favorita con la función <strong>Compartir</strong> hacia MyGamingTips. Cada mes, los <strong>3 mejores contribuyentes</strong> reciben una <strong>suscripción Premium de un mes</strong> — el ranking se reinicia cada mes para que todos tengan su oportunidad.",
+    "contrib_desc": "Comparte tus mejores hallazgos directamente desde tu aplicación favorita con la función <strong>Compartir</strong> hacia MyGamingTips. Cada mes, los <strong>3 mejores contribuyentes</strong> reciben una <strong>suscripción Premium de un mes</strong>, el ranking se reinicia cada mes para que todos tengan su oportunidad.",
     "stat_contents": "Contenidos validados",
     "stat_community": "Vivir por su comunidad"
   },
   "personalize": {
     "eyebrow": "Personalización",
-    "title": "El arcade viviente de noche. El refugio legible de día.",
+    "title": "El arcade viviente de noche. La guía legible también de día.",
     "intro": "Cambia el tema del sitio en directo. Eso es justo lo que hace la app: un modo noche vibrante donde el neón cobra sentido, y un modo día legible a pleno sol.",
     "toggle_dark": "Noche",
     "toggle_light": "Día",
     "toggle_label": "Cambia el tema en directo",
-    "caption": "El arcade vivo por la noche, el refugio legible de día. Es tu estilo.",
+    "caption": "El arcade vivo por la noche, la guía legible también de día. Es tu estilo.",
     "day_label": "Día",
     "night_label": "Noche"
   },
@@ -153,7 +153,7 @@
     "subtitle": "Tus vídeos de trucos y enlaces para todos tus juegos favoritos y más.",
     "store_play": "DISPONIBLE EN Google Play",
     "store_ios": "PRÓXIMAMENTE EN iOS",
-    "alt": "Captura de pantalla de la aplicación MyGamingTips — tus guías gaming ordenadas y verificadas."
+    "alt": "Captura de pantalla de la aplicación MyGamingTips, tus guías gaming ordenadas y verificadas."
   },
   "download": {
     "eyebrow": "Descargar",
@@ -165,7 +165,7 @@
     "windows_btn": "Descargar gratis",
     "windows_req": "Windows 10 o superior · 150 MB de espacio",
     "microcopy": "Sin publicidad con cuenta Plus. No se requiere cuenta: solo tu cuenta de Google sirve para autenticarte. Sin recopilación excesiva de datos.",
-    "smartscreen": "¿Windows muestra «Editor desconocido» en el primer inicio? Es normal: la aplicación aún no está firmada con un certificado de pago. Haga clic en <strong>Más información</strong> y luego en <strong>Ejecutar de todas formas</strong> — es 100 % segura."
+    "smartscreen": "¿Windows muestra «Editor desconocido» en el primer inicio? Es normal: la aplicación aún no está firmada con un certificado de pago. Haga clic en <strong>Más información</strong> y luego en <strong>Ejecutar de todas formas</strong>, es 100 % segura."
   },
   "footer": {
     "about": "Acerca de",

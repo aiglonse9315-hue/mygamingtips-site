@@ -42,9 +42,10 @@
 
   // Cache des images déjà préchargées (URL -> true si chargée OK).
   var preloaded = {};
-  // État courant par catégorie : { "home": "fr", "daynight/night": "ar", ... }
-  // évite de recharger la même langue plusieurs fois pour la même catégorie.
-  var currentByCategory = {};
+  // Dernière langue demandée : un préchargement qui aboutit après un
+  // changement de langue plus récent est ignoré (sinon la dernière image
+  // ARRIVÉE gagnait, pas la dernière langue DEMANDÉE).
+  var wanted = null;
 
   function normalizeLang(langLower) {
     var code = String(langLower || "").toLowerCase();
@@ -91,17 +92,12 @@
        On permute juste le src.
      - Pour les autres catégories : crossfade opacity -> 0 -> 1
        (transition CSS gère l'effet). Image préchargée -> instantané. */
-  function setScreen(img, url, category, langLower) {
-    // Garde V12/P4b : si l'image affiche DÉJÀ l'URL cible, ne rien faire.
-    // Au boot, le cache currentByCategory est vide mais l'<img> a déjà le bon
-    // src (home-FR.jpg posé en HTML). Sans cette garde, on relançait un
-    // crossfade opacity:0 → l'image restait invisible si pas encore décodée.
-    if (img.src.indexOf(url) !== -1 && img.src.indexOf(category) !== -1) {
-      currentByCategory[category] = langLower;
-      return;
-    }
-    // Sécurité : même langue déjà mémorisée → on sort sans crossfade.
-    if (currentByCategory[category] === langLower) {
+  function setScreen(img, url, category) {
+    // Garde V12/P4b : si l'image affiche DÉJÀ l'URL cible, ne rien faire
+    // (sinon on relançait un crossfade opacity:0 sur une image déjà bonne).
+    // La garde est PAR IMAGE : "home" et "profile" existent en double dans la
+    // page, une mémoire par catégorie laissait la seconde sur l'ancienne langue.
+    if (img.src.indexOf(url) !== -1) {
       return;
     }
 
@@ -119,7 +115,6 @@
         };
         img.src = url;
         img.style.opacity = "1";
-        currentByCategory[category] = langLower;
       });
     }
 
@@ -132,7 +127,6 @@
         }
       };
       img.src = url;
-      currentByCategory[category] = langLower;
     }
 
     if (noFade) {
@@ -146,6 +140,7 @@
      langue donnée. */
   function updateAllScreens(langLower) {
     var code = normalizeLang(langLower);
+    wanted = code;
     var imgs = document.querySelectorAll("[data-mobile-screen]");
     // NodeList -> Array pour compatibilité large (forEach existe
     // sur NodeList modern, mais on reste défensif).
@@ -155,7 +150,7 @@
       var url = buildPath(category, code);
       var fallbackUrl = buildFallbackPath(category);
       preload(url, fallbackUrl).then(function (finalUrl) {
-        setScreen(img, finalUrl, category, code);
+        if (code === wanted) setScreen(img, finalUrl, category);
       });
     });
   }
@@ -166,19 +161,10 @@
     if (lang) updateAllScreens(lang);
   });
 
-  /* Boot : au chargement, on aligne les screenshots sur la langue
-     courante. On lit via MGTi18n.current() si disponible, sinon FR. */
-  function boot() {
-    var lang = (window.MGTi18n && window.MGTi18n.current && window.MGTi18n.current())
-      || "fr";
-    updateAllScreens(lang);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  /* Pas d'alignement au chargement : i18n.js émet toujours "mgt:langchange"
+     une fois la langue réelle connue. L'ancien boot lisait MGTi18n.current()
+     trop tôt ("en" par défaut) : il téléchargeait le jeu anglais pour tout le
+     monde et pouvait laisser des captures anglaises sur une page française. */
 
   // API exposée (utile pour debug / tests manuels)
   window.MGTmobile = { update: updateAllScreens };

@@ -5,7 +5,7 @@
     "htmlLang": "fr"
   },
   "seo": {
-    "title": "MyGamingTips — Vos meilleurs contenus gaming, triés et vérifiés.",
+    "title": "MyGamingTips : Vos meilleurs contenus gaming, triés et vérifiés.",
     "description": "MyGamingTips centralise les vidéos, guides et liens gaming utiles, organisés par jeu et vérifiés par la communauté. Gratuit, sans pub. Mobile + Windows."
   },
   "nav": {
@@ -45,7 +45,7 @@
     "f3_title": "Favoris & playlists",
     "f3_desc": "Retrouvez vos contenus en un tap, triez-les, organisez-les à votre façon, sur plusieurs sessions.",
     "f4_title": "Mode jour et nuit",
-    "f4_desc": "L'arcade vivante la nuit, le repli lisible le jour. Le thème suit votre style, pas l'inverse.",
+    "f4_desc": "L'arcade vivante la nuit, le guide lisible de jour aussi. Le thème suit votre style, pas l'inverse.",
     "f5_title": "12 langues",
     "f5_desc": "Trouvez du contenu dans votre langue. Et si rien n'existe encore, l'anglais vous couvre toujours.",
     "f6_title": "Démarrage instantané",
@@ -84,7 +84,7 @@
     "b2": "Zéro publicité, zéro interruption",
     "b3": "Tous vos contenus synchronisés avec le mobile",
     "demo_hint": "Cliquez pour lancer la vidéo overlay",
-    "demo_active": "Vidéo overlay active — aucune pub",
+    "demo_active": "Vidéo overlay active, aucune pub",
     "demo_idle": "Vidéo masquée",
     "demo_show": "Afficher la vidéo",
     "demo_hide": "Masquer la vidéo",
@@ -104,22 +104,22 @@
   "community": {
     "eyebrow": "La communauté",
     "title": "Proposé pour le moment par une IA, bientôt par vous.",
-    "intro": "Le contenu aujourd'hui est proposé par un algorithme qui est ensuite vérifié par un LLM afin de s'assurer de contenus de qualité. Le tout est revu par un humain avant validation finale. Aujourd'hui, cet algorithme super actif propose le contenu — plus de 9 000 déjà. Demain, la communauté prendra le relais.",
+    "intro": "Le contenu aujourd'hui est proposé par un algorithme qui est ensuite vérifié par un LLM afin de présenter un contenu de qualité. Le tout est revu par un humain avant validation finale. Aujourd'hui, cet algorithme super actif propose les contenus, plus de 20 000 déjà. Demain, la communauté prendra le relais.",
     "month_badge": "IA contributrice",
-    "month_desc": "Pour le moment, une <strong>IA super active</strong> nourrit la base de données — <strong>plus de 9 000 contenus</strong> déjà validés. Mais l'app est conçue pour <strong>vivre par sa communauté, pour sa communauté</strong> : à terme, ce sont les joueurs et joueuses qui contribueront et feront vivre chaque jeu.",
+    "month_desc": "Pour le moment, une <strong>IA super active</strong> nourrit la base de données, <strong>plus de 20 000 contenus</strong> déjà validés. Mais l'app est conçue pour <strong>vivre par sa communauté, pour sa communauté</strong> : à terme, ce sont les joueurs et joueuses qui contribueront et feront vivre chaque jeu.",
     "contrib_eyebrow": "Contribuez vous aussi",
-    "contrib_desc": "Partagez vos meilleures trouvailles directement depuis votre application favorite via la fonction <strong>Partager</strong> vers MyGamingTips. Chaque mois, les <strong>3 meilleurs contributeurs</strong> se voient offrir un <strong>abonnement Premium d'un mois</strong> — classement réinitialisé chaque mois pour que tout le monde ait sa chance.",
+    "contrib_desc": "Partagez vos meilleures trouvailles directement depuis votre application favorite via la fonction <strong>Partager</strong> vers MyGamingTips. Chaque mois, les <strong>3 meilleurs contributeurs</strong> se voient offrir un <strong>abonnement Premium d'un mois</strong>, classement réinitialisé chaque mois pour que tout le monde ait sa chance.",
     "stat_contents": "Contenus validés",
     "stat_community": "Vivre par sa communauté"
   },
   "personalize": {
     "eyebrow": "Personnalisation",
-    "title": "L'arcade vivante la nuit. Le repli lisible le jour.",
+    "title": "L'arcade vivante la nuit. Le guide lisible de jour aussi.",
     "intro": "Basculez le thème du site en direct. C'est exactement ce que fait l'app : un mode nuit vibrant où le néon prend tout son sens, et un mode jour lisible en plein soleil.",
     "toggle_dark": "Nuit",
     "toggle_light": "Jour",
     "toggle_label": "Bascule le thème en direct",
-    "caption": "L'arcade vivante la nuit, le repli lisible le jour. C'est votre style.",
+    "caption": "L'arcade vivante la nuit, le guide lisible de jour aussi. C'est votre style.",
     "day_label": "Jour",
     "night_label": "Nuit"
   },
@@ -145,7 +145,7 @@
     "microcopy": "Annulez à tout moment. Aucun engagement.",
     "cta": "Passer à Plus",
     "badge": "Plus",
-    "subscribe_info": "L'abonnement s'effectue <strong>via Google Play dans l'application mobile</strong>. Il donne également <strong>accès à l'application Windows</strong> — l'application Windows seule n'est pas utilisable sans abonnement."
+    "subscribe_info": "L'abonnement s'effectue <strong>via Google Play dans l'application mobile</strong>. Il donne également <strong>accès à l'application Windows</strong>, l'application Windows seule n'est pas utilisable sans abonnement."
   },
   "promo": {
     "title_1": "TOUS TES GUIDES",
@@ -153,7 +153,7 @@
     "subtitle": "Vos vidéos d'astuces et liens pour tous vos jeux préférés et plus.",
     "store_play": "DISPONIBLE SUR Google Play",
     "store_ios": "BIENTÔT SUR iOS",
-    "alt": "Capture d'écran de l'application MyGamingTips — vos guides gaming triés et vérifiés."
+    "alt": "Capture d'écran de l'application MyGamingTips, vos guides gaming triés et vérifiés."
   },
   "download": {
     "eyebrow": "Télécharger",
@@ -165,7 +165,7 @@
     "windows_btn": "Télécharger gratuitement",
     "windows_req": "Windows 10 ou plus · 150 Mo d'espace",
     "microcopy": "Aucune publicité en compte Plus. Aucun compte requis, seul votre compte Google sert à vous authentifier. Aucune collecte excessive.",
-    "smartscreen": "Windows affiche « Éditeur inconnu » au premier lancement ? C'est normal : l'application n'est pas encore signée par un certificat payant. Cliquez sur <strong>Informations complémentaires</strong> puis <strong>Exécuter quand même</strong> — elle est 100 % sûre."
+    "smartscreen": "Windows affiche « Éditeur inconnu » au premier lancement ? C'est normal : l'application n'est pas encore signée par un certificat payant. Cliquez sur <strong>Informations complémentaires</strong> puis <strong>Exécuter quand même</strong>, elle est 100 % sûre."
   },
   "footer": {
     "about": "À propos",

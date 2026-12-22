@@ -21,6 +21,7 @@ Site vitrine statique (HTML/CSS/JS, aucun framework) promouvant :
 | Dossier / fichier | Rôle |
 |---|---|
 | `index.html` | Page unique (sections : Hero, Features, Mobile, Windows, Communauté, Plus, Download) |
+| `desktop-version.json` | avis de nouvelle version lu par l'application Windows (≥ 1.5.0), une fois par jour : `{"version":"1.5.3","url":"https://mygamingtips-site.pages.dev/"}` (voir session du 2026-12-22) |
 | `css/` | tokens, reset, base, components, gaming-background, promo · `variante-a/b/c.css` = les 3 habillages à l'essai (voir session du 2026-11-19) |
 | `js/` | main, i18n, mobile-i18n, windows-i18n, theme, promo, protections, performance · `variantes.js` = barre de comparaison des variantes |
 | `.claude/` | outils locaux **gitignorés, jamais déployés** : serveur de prévisualisation, captures et contrat automatique (voir session du 2026-11-19) |
@@ -60,7 +61,21 @@ python generer_miniatures.py
 ```
 (le script régénère tout `miniatures/` — rapide, ~30 s).
 
-## Dernières modifications connues (session du 2026-12-20 — Claude Code, version A+)
+## Dernières modifications connues (session du 2026-12-22 — Claude Code, installateur Windows 1.5.3)
+
+**Demande du client** : « met a jours la version sur le site pour le lien du téléchargement ».
+- **Release GitHub `v1.5.3`** créée sur `aiglonse9315-hue/mygamingtips-site`, marquée « Latest », avec `MyGamingTips-Setup-1.5.3.exe` : copie de `D:\NONO\Projetapps\Zproject\mydesktopTip\dist\MyGamingTips Setup 1.5.3.exe`, 126 706 129 octets, sha256 `7DB0073AFF300224DE12A2A81B6F9B245A5B05C6529C9708C340381D11850795` (identique à l'empreinte relevée par GitHub). Les releases `v1.4.2` et `v1.5.0` restent en place.
+- **`index.html`** : les deux liens « Télécharger pour Windows » (bouton du haut, carte de la section Download) pointent sur `releases/download/v1.5.3/MyGamingTips-Setup-1.5.3.exe`. Aucun autre fichier du site (`locales/`, `js/`) ne cite de numéro de version.
+- **`desktop-version.json`** (nouveau, à la racine) : `{"version":"1.5.3","url":"https://mygamingtips-site.pages.dev/"}`. L'application Windows ≥ 1.5.0 le lit une fois par jour, à l'adresse `https://mygamingtips-site.pages.dev/desktop-version.json`, écrite dans chaque version installée. Si `version` est plus grand que le sien, elle affiche « Nouvelle version … disponible. Télécharger », qui ouvre `url` dans le navigateur. Les règles de ce fichier :
+  - `version` : trois nombres ;
+  - `url` : une page de ce même site, sinon l'application ouvre l'accueil ;
+  - aucune redirection : elle n'en suit pas ;
+  - 2 048 octets au plus ;
+  - UTF-8.
+  **À chaque nouvelle version : créer la release, changer les deux liens, PUIS ce fichier.** Les installations 1.4.2 ne lisent pas ce fichier.
+- Le fichier existe vraiment : la règle `/* /index.html 200` de `_redirects` ne s'applique qu'aux adresses sans fichier. Avant ce commit, cette adresse rendait la page d'accueil.
+
+## Modifications de la session du 2026-12-20 (Claude Code, version A+)
 
 **🚀 Mise en ligne du 2026-12-20 (demande du client : « mets cette version en ligne à la place de l'ancienne et mets à jour l'installateur Windows 1.5.0 »)** :
 - **A+ est désormais LE site** : `index.html` porte `<html lang="fr" id="variante-a" data-pixel="hd">` et charge `css/variante-a.css` en dur ; le chargeur `?variante=` et la barre de comparaison (`js/variantes.js`) sont retirés de la page. `css/variante-b.css`, `css/variante-c.css` et `js/variantes.js` restent sur le disque mais sont gitignorés (non publiés). Cache-bust des CSS/JS : `?v=20261220`.
